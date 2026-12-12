@@ -5,13 +5,13 @@ const solo = ['Voz solo', 'Voz feminina', 'Voz masculina'];
 export const catalogo = {
   sertanejo: {
     nome: 'Sertanejo universitário',
-    amostra: './audio/sertanejo.mp3',
-    onda: 'c89a8d89abde9ada8acbed978c8bbcfcc9dacaebbda9accdadbbb8b89ccaa86431111111',
+    amostra: './audio/sertanejo.mp3?v=8a81d27a',
+    onda: '7fdbcbbdfe8abbcbc9babdbe8accbbbbcbadcebcca6bcdcabcabacccccbbaddcc8742111',
     faixa: 'Só Mais Uma Volta',
     dedicacao: 'Pra Ana',
-    som: 'Duas vozes em harmonia e violão de aço.',
+    som: 'Dupla, violão de aço e banda de show.',
     climas: ['Romântico', 'Sofrência', 'Refrão de show'],
-    vozes: [...solo, 'Dupla em harmonia'],
+    vozes: [...solo, 'Dupla em harmonia', 'Dupla masculina'],
     arranjos: ['Violão e sanfona', 'Violão e banda de show', 'Violão acústico']
   },
   mpb: {
@@ -38,14 +38,14 @@ export const catalogo = {
   },
   pagode: {
     nome: 'Pagode romântico',
-    amostra: './audio/pagode.mp3',
-    onda: '49caaba9b889ad8abb9b9a99bcaaba8897bdc9caba89c9bc99bcaaaaaccd9aff75431111',
-    faixa: 'No Seu Passo',
-    dedicacao: 'Pro meu amor',
-    som: 'Cavaquinho, pandeiro e balanço.',
+    amostra: './audio/pagode.mp3?v=c0818427',
+    onda: 'dcea7cbd7d79aab7c969bb5ab86d9ad889bfb9b68ca99c67ba98b899bbbd998aa4421111',
+    faixa: 'Me Ensina de Novo',
+    dedicacao: 'Pra Bia',
+    som: 'Cavaco, percussão e um refrão pra dançar.',
     climas: ['Apaixonado', 'Saudade', 'Festa'],
-    vozes: solo,
-    arranjos: ['Cavaquinho e pandeiro', 'Roda de pagode', 'Pagode acústico']
+    vozes: [...solo, 'Dueto com respostas'],
+    arranjos: ['Cavaquinho e pandeiro', 'Violão, cavaco e percussão', 'Roda de pagode', 'Pagode acústico']
   }
 };
 

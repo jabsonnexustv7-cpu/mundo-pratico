@@ -1,4 +1,4 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=b252a0246d';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -101,6 +101,7 @@ function briefing() {
     arranjo: valor('arranjo'),
     dinamica: valor('dinamica'),
     artistas: valor('artistas'),
+    faixaReferencia: valor('faixaReferencia'),
     referencias: valor('referencias')
   };
 }
@@ -228,7 +229,7 @@ function montarRevisao() {
     ['Estilo', perfil?.nome, 'genero'],
     ['Clima', b.clima || 'Escolha por mim', 'som'],
     ['Som', [b.vozes, b.arranjo, b.dinamica].filter(Boolean).join(' · ') || 'Escolha por mim', 'som'],
-    ['Referências', [b.artistas, b.referencias].filter(Boolean).join(' · ') || 'Nenhuma', 'som']
+    ['Referências', [b.artistas, b.faixaReferencia, b.referencias].filter(Boolean).join(' · ') || 'Nenhuma', 'som']
   ];
   $('[data-revisao]').replaceChildren(...linhas.map(([rotulo, texto, passo]) => {
     const linha = document.createElement('div');
