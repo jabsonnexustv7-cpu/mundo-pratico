@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#fff9f5">
+  <meta name="description" content="Dê uma música de presente. Conheça os estilos e ouça quatro exemplos de músicas personalizadas em português.">
+  <title>Refrão Seu — Sua história em música</title>
+  <link rel="icon" href="./img/icone.svg">
+  <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./estilos.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 44 40">
+      <path d="M3 12v5m5-10v16m5-17v22m5-18v23m5-17v21m5-27v22m5-26v21m5-19v14m5-10v4" stroke="currentColor" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="seta" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="notas" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18.5" rx="3" ry="2.5"/><ellipse cx="18" cy="16.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="amor" viewBox="0 0 24 24"><path d="M20.4 5.6a5.6 5.6 0 0 0-8.4.6 5.6 5.6 0 0 0-8.4-.6C1.1 8 1.8 12.2 4 14.3l8 7 8-7c2.2-2.1 2.9-6.3.4-8.7Z"/></symbol>
+    <symbol id="flor" viewBox="0 0 24 24"><path d="M8.6 6.1a3.4 3.4 0 1 1 6.8 0A3.4 3.4 0 1 1 21 11a3.4 3.4 0 0 1-4.1 5.5 3.4 3.4 0 0 1-4.9 4.4 3.4 3.4 0 0 1-4.9-4.4A3.4 3.4 0 0 1 3 11a3.4 3.4 0 1 1 5.6-4.9Z"/><circle cx="12" cy="11.8" r="3"/></symbol>
+    <symbol id="pai" viewBox="0 0 24 24"><path d="M3 11 5 5c.3-1 1-1 2-1m14 7-2-6c-.3-1-1-1-2-1M10 14q2-2.2 4 0M2 12h8v3a4 4 0 0 1-8 0zm12 0h8v3a4 4 0 0 1-8 0z"/></symbol>
+    <symbol id="filho" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 0 1 16 0 2.5 2.5 0 0 1 0 5 8.5 8.5 0 0 1-16 0 2.5 2.5 0 0 1 0-5ZM12 4c-3.7 4 3 5.3 2.2 1M9 12v.5m6-.5v.5M10 16q2 1.8 4 0"/></symbol>
+    <symbol id="mais" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="fone" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4m-15-3H3v5a3 3 0 0 0 3 3h1v-7a1 1 0 0 0-1-1Zm12 0h3v5a3 3 0 0 1-3 3h-1v-7a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="pular" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  </svg>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topo">
+    <div class="limite">
+      <a href="./" aria-label="Refrão Seu, início"><span class="marca"><svg aria-hidden="true"><use href="#logo"/></svg><span>Refrão <em>Seu</em></span></span></a>
+      <nav id="navegacao" aria-label="Seções">
+        <a href="#ouca">Ouça exemplos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#preco">Preço</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <button type="button" class="cta cta-topo" data-abrir><svg aria-hidden="true"><use href="#notas"/></svg><span data-cta-topo>Simular pedido</span></button>
+      <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navegacao"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo">
+      <img class="foto" src="./img/encontro.webp" alt="Casal abraçado à beira-mar, ela sorri ouvindo música nos fones" width="1536" height="1024" fetchpriority="high">
+      <div class="limite">
+        <div class="convite">
+          <h1 id="titulo">A história de vocês<br><em>em uma música.</em><svg class="rabisco" viewBox="0 0 76 72" aria-hidden="true"><path d="M42 64C29 54 4 38 5 20 6 4 31 4 38 30 42 16 59-3 68 6 81 19 51 52 38 67" /></svg></h1>
+          <p class="sub">Dê de presente uma música personalizada com o nome e as lembranças de quem você ama.</p>
+          <div class="destinos" data-destinos>
+            <p>Pra quem é a música?</p>
+            <div>
+              <button type="button" data-relacao="meu amor"><svg aria-hidden="true"><use href="#amor"/></svg>Meu amor</button>
+              <button type="button" data-relacao="minha mãe"><svg aria-hidden="true"><use href="#flor"/></svg>Mãe</button>
+              <button type="button" data-relacao="meu pai"><svg aria-hidden="true"><use href="#pai"/></svg>Pai</button>
+              <button type="button" data-filhos data-relacao=""><svg aria-hidden="true"><use href="#filho"/></svg>Filho(a)</button>
+              <button type="button" data-relacao=""><svg aria-hidden="true"><use href="#mais"/></svg>Outro</button>
+            </div>
+          </div>
+          <div class="iniciar" data-observar-cta>
+            <button type="button" class="cta" data-abrir><span data-cta-nome>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
+            <p><svg aria-hidden="true"><use href="#check"/></svg> Simulação grátis <svg aria-hidden="true"><use href="#check"/></svg> Gravações em breve</p>
+          </div>
+        </div>
+        <div class="amostra" role="group" aria-label="Ouça um exemplo">
+          <div class="disco capa sertanejo" data-capa></div>
+          <div class="faixa-info">
+            <span class="micro"><svg aria-hidden="true"><use href="#fone"/></svg> Ouça um exemplo</span>
+            <strong data-faixa>Só Mais Uma Volta</strong>
+            <span data-meta>Pra Ana · Sertanejo</span>
+          </div>
+          <div class="controles">
+            <button type="button" data-trocar="-1" aria-label="Faixa anterior"><svg aria-hidden="true"><use href="#pular"/></svg></button>
+            <button type="button" class="play" data-amostra="sertanejo" data-play aria-pressed="false" aria-label="Ouvir Só Mais Uma Volta"></button>
+            <button type="button" data-trocar="1" aria-label="Próxima faixa"><svg aria-hidden="true"><use href="#pular"/></svg></button>
+          </div>
+          <div class="linha-audio">
+            <span data-tempo>0:00</span>
+            <label class="onda">
+              <span class="picos" data-picos aria-hidden="true"></span>
+              <input type="range" aria-label="Posição da amostra em segundos" min="0" value="0" max="30" step="0.1" data-posicao>
+            </label>
+            <span>0:30</span>
+          </div>
+          <span class="falha-audio" data-falha-audio role="alert" hidden>Não foi possível tocar. Tente de novo.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="limite exemplos" id="ouca" aria-labelledby="ouca-titulo">
+      <div class="secao-topo">
+        <h2 id="ouca-titulo">Histórias que viraram <em>música</em></h2>
+        <p><svg aria-hidden="true"><use href="#fone"/></svg> Amostras de 30 segundos</p>
+      </div>
+      <div class="albuns" data-albuns></div>
+    </section>
+
+    <section class="passos" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="limite">
+        <h2 id="como-titulo">Como <em>vai funcionar?</em></h2>
+        <ol>
+          <li><span>01</span><h3>Conte uma lembrança</h3><p>Um apelido, uma mania, a primeira viagem. Qual detalhe só vocês dois conhecem?</p></li>
+          <li><span>02</span><h3>Dê o seu tom</h3><p>Escolha o estilo e a voz. A gente escreve o refrão e você pode editar cada verso antes da gravação.</p></li>
+          <li><span>03</span><h3>Ouça o refrão</h3><p>São 30 segundos grátis. Você decide se quer manter a prévia ou deixar um pedido de ajuste.</p></li>
+        </ol>
+      </div>
+    </section>
+    <div class="limite informacoes">
+      <section class="oferta" id="preco" aria-labelledby="preco-titulo" data-observar-cta>
+        <svg aria-hidden="true"><use href="#notas"/></svg>
+        <h2 id="preco-titulo">Primeiro, <em>dê o play.</em></h2>
+        <div><span>Prévia de 30 segundos</span><strong>Grátis</strong></div>
+        <div><span>Música completa</span><strong data-price></strong></div>
+        <button type="button" class="cta" data-abrir><span data-cta-final>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
+        <p>Preço previsto para o lançamento. Por enquanto você pode ouvir os exemplos e simular o pedido.</p>
+      </section>
+      <section class="faq" id="duvidas" aria-labelledby="duvidas-titulo">
+        <h2 id="duvidas-titulo">Dúvidas <em>frequentes</em></h2>
+        <details><summary>Preciso pagar pra ouvir?</summary><p>Os quatro exemplos são gratuitos. A gravação personalizada ainda não está disponível.</p></details>
+        <details><summary>O nome da pessoa entra na música?</summary><p>Sim. No formulário você pode indicar um nome ou apelido e escrever como ele se pronuncia. Na versão de demonstração, essas respostas ficam só nesta aba.</p></details>
+        <details><summary>Como vocês criam a música?</summary><p>As amostras têm letras originais e foram gravadas com inteligência artificial. Na criação personalizada, a história vai orientar a letra e as referências musicais vão guiar o arranjo e a interpretação.</p></details>
+        <details><summary>Posso mudar a letra?</summary><p>Quando a criação estiver disponível, você poderá conferir a letra e editar os versos antes da gravação.</p></details>
+        <details><summary>Quais estilos posso escolher?</summary><p>Sertanejo universitário, MPB acústica, gospel neopentecostal ou pagode romântico. Dá pra ouvir cada estilo antes de escolher.</p></details>
+      </section>
+    </div>
+  </main>
+  <footer><div class="limite">
+    <a href="./"><span class="marca"><svg aria-hidden="true"><use href="#logo"/></svg><span>Refrão <em>Seu</em></span></span></a>
+    <p>Demonstração · Pedidos em breve</p>
+    <a href="#conteudo">Voltar ao topo ↑</a>
+  </div></footer>
+  <div class="barra-fixa" data-barra-fixa aria-hidden="true" inert>
+    <button type="button" class="cta" data-abrir><span data-cta-barra>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
+  </div>
+
+  <dialog class="quiz" data-quiz aria-label="Simular uma música personalizada">
+    <div class="quiz-topo">
+      <span class="marca"><svg aria-hidden="true"><use href="#logo"/></svg><span>Refrão <em>Seu</em></span></span>
+      <div class="progresso">
+        <p data-contagem>Pergunta 1 de 5</p>
+        <div class="barra" aria-hidden="true"><span data-barra></span></div>
+      </div>
+      <button type="button" class="fechar" data-fechar aria-label="Fechar simulação">✕</button>
+    </div>
+
+    <div class="quiz-corpo" data-corpo>
+      <form id="quiz" novalidate autocomplete="off">
+        <section data-q="pessoa">
+          <p class="passo-rotulo">Simulação</p>
+          <h2>Pra quem é a música?</h2>
+          <p class="ajuda">Experimente com dados fictícios. As respostas ficam nesta aba, sem envio ou gravação.</p>
+          <label class="campo">Nome ou apelido<input name="nome" maxlength="60" placeholder="Ex.: Ana, Dona Cida, Mozão" autocomplete="off"></label>
+          <label class="campo">Quem é essa pessoa pra você?<input name="relacao" maxlength="80" placeholder="Ex.: minha irmã" autocomplete="off"></label>
+          <div class="chips" data-relacoes aria-label="Sugestões de relação"></div>
+          <label class="campo"><span>Como se pronuncia o nome? <small>Opcional</small></span><input name="pronuncia" maxlength="70" placeholder="Ex.: ma-Í-ra" autocomplete="off"></label>
+        </section>
+
+        <section data-q="ocasiao" hidden>
+          <p class="passo-rotulo">A ocasião</p>
+          <h2 id="q-ocasiao" data-com-nome="Qual é a ocasião da música pra {nome}?">Pra qual momento é essa música?</h2>
+          <div class="cartoes" role="radiogroup" aria-labelledby="q-ocasiao" data-opcoes="ocasiao" data-auto></div>
+          <label class="campo" data-outra hidden>Qual é a ocasião?<input name="ocasiao_outra" maxlength="100" placeholder="Ex.: formatura da minha irmã" autocomplete="off"></label>
+        </section>
+
+        <section data-q="lembranca" hidden>
+          <p class="passo-rotulo">A história</p>
+          <h2 data-com-nome="Qual lembrança com {nome} precisa entrar no refrão?">Qual lembrança precisa entrar no refrão?</h2>
+          <p class="ajuda">Quanto mais concreta, melhor. Um lugar, um hábito, uma frase que só vocês entendem.</p>
+          <div class="chips" data-gatilhos aria-label="Ideias para começar">
+            <button type="button" data-gatilho="Um lugar que é só de vocês: ">Um lugar</button>
+            <button type="button" data-gatilho="Uma frase que vocês sempre dizem: ">Uma frase</button>
+            <button type="button" data-gatilho="Um momento que marcou: ">Um momento</button>
+            <button type="button" data-gatilho="Um jeito que é a cara dessa pessoa: ">Um jeito</button>
+          </div>
+          <label class="campo"><span class="sr-only">Sua lembrança</span>
+            <textarea name="lembranca" rows="6" maxlength="650" placeholder="Ex.: a gente cantava na varanda nas noites de domingo, ela sempre desafinava no refrão e ria."></textarea>
+          </label>
+          <div class="medidor" data-medidor>
+            <div class="medidor-barra" aria-hidden="true"><span data-medidor-nivel></span></div>
+            <p aria-live="polite" data-medidor-texto>Comece a contar…</p>
+            <p class="contador" data-contador>0/650</p>
+          </div>
+          <label class="campo"><span>Uma frase que precisa entrar na letra <small>Opcional</small></span><input name="frase" maxlength="120" placeholder="Ex.: Só mais uma volta" autocomplete="off"></label>
+        </section>
+
+        <section data-q="genero" hidden>
+          <p class="passo-rotulo">O estilo</p>
+          <h2 id="q-genero" data-com-nome="Como a música pra {nome} deve soar?">Como essa história deve soar?</h2>
+          <p class="ajuda">Ouça os exemplos e escolha o estilo do seu refrão.</p>
+          <div class="generos" role="radiogroup" aria-labelledby="q-genero"></div>
+          <p class="erro" data-falha-quiz role="alert" hidden>Não foi possível tocar essa amostra. Tente de novo.</p>
+        </section>
+
+        <section data-q="som" hidden>
+          <p class="passo-rotulo">Interpretação</p>
+          <h2>Qual voz combina com a história?</h2>
+          <fieldset class="grupo"><legend class="sr-only">Vozes</legend><div class="chips seletor" data-opcoes="vozes"></div></fieldset>
+          <fieldset class="grupo"><legend>Clima da música</legend><div class="chips seletor" data-opcoes="clima"></div></fieldset>
+          <label class="campo"><span>Artistas de referência <small>Opcional</small></span><input name="artistas" maxlength="120" placeholder="Até três nomes, separados por vírgula" autocomplete="off"></label>
+          <label class="campo">O que você gosta nesse som?<input name="referencias" maxlength="180" placeholder="Ex.: as duas vozes juntas no refrão" autocomplete="off"></label>
+          <p class="ajuda">Essas referências vão orientar o arranjo e a interpretação. A música terá voz e letra originais.</p>
+          <details class="producao extras">
+            <summary>Instrumentos e dinâmica</summary>
+            <fieldset class="grupo"><legend>Instrumentos</legend><div class="chips seletor" data-opcoes="arranjo"></div></fieldset>
+            <fieldset class="grupo"><legend>Dinâmica</legend><div class="chips seletor" data-opcoes="dinamica"></div></fieldset>
+          </details>
+        </section>
+
+        <section data-q="revisao" hidden>
+          <p class="passo-rotulo">Sua simulação</p>
+          <h2 data-com-nome="A música pra {nome}">Confira a sua história</h2>
+          <p class="ajuda">Este é o resumo da sua simulação. A criação de letras, a gravação e as compras ainda estão fechadas.</p>
+          <dl class="resumo" data-revisao></dl>
+          <button type="reset" class="editar">Limpar respostas e recomeçar</button>
+        </section>
+      </form>
+
+      <p class="erro" role="alert" data-erro hidden></p>
+    </div>
+
+    <div class="quiz-acoes" data-acoes>
+      <button type="button" data-voltar>Voltar</button>
+      <button type="button" class="principal" data-avancar>Continuar <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+</body>
+</html>
