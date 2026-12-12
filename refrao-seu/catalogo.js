@@ -53,8 +53,8 @@ export const dinamicas = ['Suave do início ao fim', 'Começa suave e cresce', '
 export const tiposAjuste = ['Letra ou pronúncia', 'Voz', 'Ritmo ou instrumentos', 'Emoção ou ponto alto', 'Outro'];
 
 // Sugestões exibidas no quiz. O servidor aceita texto livre nesses campos.
-export const ocasioes = ['Aniversário', 'Casamento ou bodas', 'Declaração de amor', 'Dia das Mães ou dos Pais', 'Homenagem e saudade', 'Gratidão a Deus', 'Amizade'];
-export const relacoes = ['minha mãe', 'meu pai', 'meu amor', 'minha esposa', 'meu marido', 'minha filha', 'meu filho', 'minha avó', 'meu avô', 'minha melhor amiga', 'meu melhor amigo'];
+export const ocasioes = ['Aniversário', 'Declaração de amor', 'Bodas', 'Casamento', 'Pedido de casamento', 'Agradecimento', 'Dia das Mães', 'Dia dos Pais', 'Amizade', 'Saudade', 'Em memória', 'Gratidão a Deus', 'Formatura', 'Natal', 'Só pra surpreender'];
+export const relacoes = ['minha mãe', 'meu pai', 'minha filha', 'meu filho', 'meu amor', 'minha esposa', 'meu marido', 'minha namorada', 'meu namorado', 'minha noiva', 'meu noivo', 'minha irmã', 'meu irmão', 'minha avó', 'meu avô', 'minha neta', 'meu neto', 'minha amiga', 'meu amigo', 'minha sobrinha', 'meu sobrinho'];
 
 export const descricoes = {
   'Romântico': 'Declaração direta, de olho no olho.',

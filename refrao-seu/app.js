@@ -1,4 +1,4 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=b252a0246d';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=698c581c36';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -15,8 +15,13 @@ const botaoAvancar = $('[data-avancar]');
 const dinheiro = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const reduzMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OUTRA = '__outra';
+const indiceDe = nome => passos.findIndex(p => p.dataset.q === nome);
+const revisao = indiceDe('revisao');
+const filme = $('[data-filme]');
+const posicaoExemplo = $('[data-posicao-exemplo]');
+let antesDoFilme = null;
 let atual = 0;
-let voltarParaRevisao = false;
+let antesDeEditar = null;
 let toqueRecente = false;
 
 /* ---------- Opções ---------- */
@@ -37,14 +42,6 @@ function chip(name, value, titulo) {
   return label;
 }
 
-function preencherCartoes(name, values, { porMim = true, outra = false } = {}) {
-  const alvo = $(`[data-opcoes="${name}"]`, quiz);
-  const itens = values.map(value => cartao(name, value, value, descricoes[value]));
-  if (outra) itens.push(cartao(name, OUTRA, 'Outra ocasião', 'Escreva a sua.', 'por-mim'));
-  if (porMim) itens.push(cartao(name, '', 'Escolha por mim', 'A curadoria decide pelo que combina com a história.', 'por-mim'));
-  alvo.replaceChildren(...itens);
-}
-
 function preencherChips(form, name, values, porMim = true) {
   const alvo = $(`[data-opcoes="${name}"]`, form);
   const itens = values.map(value => chip(name, value, value));
@@ -55,6 +52,7 @@ function preencherChips(form, name, values, porMim = true) {
 
 function prepararEstilo() {
   const perfil = catalogo[valor('genero')];
+  $('[data-vozes]').hidden = !perfil;
   if (!perfil) return;
   const anteriores = { clima: valor('clima'), vozes: valor('vozes'), arranjo: valor('arranjo'), dinamica: valor('dinamica') };
   preencherChips(quiz, 'clima', perfil.climas);
@@ -87,12 +85,18 @@ function ocasiao() {
   return valor('ocasiao') === OUTRA ? valor('ocasiao_outra') : valor('ocasiao');
 }
 
+function relacao() {
+  return valor('relacao') === OUTRA ? valor('relacao_outra') : valor('relacao');
+}
+
 function briefing() {
   return {
     nome: valor('nome'),
-    relacao: valor('relacao'),
+    relacao: relacao(),
     ocasiao: ocasiao(),
+    qualidades: valor('qualidades'),
     lembranca: valor('lembranca'),
+    mensagem: valor('mensagem'),
     frase: valor('frase'),
     pronuncia: valor('pronuncia'),
     genero: valor('genero'),
@@ -117,44 +121,61 @@ function focarTitulo(tela) {
 
 function textoAvancar() {
   const nome = passos[atual].dataset.q;
-  if (nome === 'revisao') return 'Ouvir exemplos';
-  if (voltarParaRevisao && nome !== 'genero') return 'Salvar e revisar';
+  if (nome === 'revisao') return 'Assistir ao vídeo';
+  if (nome === 'filme') return antesDoFilme !== null ? 'Ouvir exemplos' : filme.ended ? 'Ouvir exemplo' : 'Pular vídeo';
+  if (nome === 'exemplo') return 'Mais exemplos';
+  if (antesDeEditar) return 'Salvar e revisar';
+  if (nome === 'som') return 'Revisar respostas';
+  if (nome === 'qualidades' && !valor('qualidades')) return 'Pular';
+  if (nome === 'mensagem' && !valor('mensagem') && !valor('frase')) return 'Pular';
   return 'Continuar';
 }
 
 function atualizarAvancar() {
-  botaoAvancar.firstChild.textContent = `${textoAvancar()} `;
+  botaoAvancar.firstChild.textContent = textoAvancar() + ' ';
 }
 
 function irPara(indice, focar = true) {
   pararAmostra();
+  filme.pause();
   atual = indice;
   passos.forEach((passo, i) => { passo.hidden = i !== indice; });
   const nome = passos[indice].dataset.q;
-  const perguntas = passos.length - 1;
-  contagem.textContent = nome === 'revisao' ? 'Revisão final' : `Pergunta ${indice + 1} de ${perguntas}`;
-  barra.style.width = `${((indice + 1) / passos.length) * 100}%`;
-  botaoVoltar.hidden = indice === 0 && !voltarParaRevisao;
+  const pct = Math.min(100, Math.round(100 * (indice + 1) / revisao));
+  const etapas = { revisao: 'Revisão final', filme: 'Café pra Dois', exemplo: 'Seu estilo' };
+  contagem.textContent = etapas[nome] || `Pergunta ${indice + 1} de ${revisao} · ${pct}%`;
+  barra.parentElement.hidden = indice > revisao;
+  barra.style.width = pct + '%';
+  botaoVoltar.hidden = (indice === 0 && !antesDeEditar) || antesDoFilme !== null;
+  botaoVoltar.textContent = antesDeEditar ? 'Cancelar' : 'Voltar';
   if (nome === 'revisao') montarRevisao();
+  if (nome === 'nome') {
+    const vinculo = relacao();
+    const de = vinculo.startsWith('minha ') ? 'sua ' : 'seu ';
+    $('h2', passos[indice]).textContent = relacoes.includes(vinculo)
+      ? 'Como você chama ' + de + vinculo.split(' ').slice(1).join(' ') + '?'
+      : 'Como você chama essa pessoa?';
+  }
+  if (nome === 'exemplo') mostrarExemplo();
   atualizarAvancar();
   limparErro();
   const pessoa = valor('nome');
   for (const titulo of $$('h2[data-com-nome]', passos[indice])) {
     titulo.dataset.padrao ??= titulo.textContent;
-    titulo.textContent = pessoa ? titulo.dataset.comNome.replace('{nome}', pessoa) : titulo.dataset.padrao;
+    titulo.textContent = pessoa ? titulo.dataset.comNome.replace('{nome}', () => pessoa) : titulo.dataset.padrao;
   }
   atualizarCtas();
   if (focar) focarTitulo(passos[indice]);
 }
 
 function abrir() {
-  pararAmostra();
   if (!dialog.open) dialog.showModal();
   irPara(atual);
 }
 
 function fechar() {
   pararAmostra();
+  filme.pause();
   if (dialog.open) dialog.close();
 }
 
@@ -177,9 +198,13 @@ function validarPasso() {
       if (!exigir(f.ocasiao.value, 'Escolha a ocasião da música.')) return false;
       return exigir(ocasiao(), 'Conte qual é a ocasião.', f.ocasiao_outra);
     case 'pessoa':
-      return exigir(valor('nome'), 'Diga o nome ou apelido da pessoa.', f.nome)
-        && exigir(valor('relacao'), 'Conte quem essa pessoa é pra você.', f.relacao);
+      return exigir(relacao(), 'Conte quem essa pessoa é pra você.', valor('relacao') === OUTRA ? f.relacao_outra : null);
+    case 'nome':
+      return exigir(valor('nome'), 'Diga o nome ou apelido da pessoa.', f.nome);
     case 'lembranca':
+      if (inicioIncompleto(valor('lembranca'))) {
+        return exigir(false, 'Complete a frase com uma lembrança sua.', f.lembranca);
+      }
       return exigir(valor('lembranca').length >= 20, 'Conte a lembrança com um pouco mais de detalhe (pelo menos 20 caracteres).', f.lembranca);
     case 'genero':
       return exigir(f.genero.value, 'Escolha o estilo musical.');
@@ -194,26 +219,80 @@ function validarPasso() {
 
 function avancar() {
   const nome = passos[atual].dataset.q;
-  if (nome === 'revisao') {
+  if (nome === 'revisao') return assistir(false);
+  if (nome === 'exemplo' || antesDoFilme !== null) {
     fechar();
     $('#ouca').scrollIntoView({ block: 'start' });
     return;
   }
   if (!validarPasso()) return;
-  if (nome === 'genero') prepararEstilo();
-  if (voltarParaRevisao && nome !== 'genero') {
-    voltarParaRevisao = false;
-    return irPara(passos.length - 1);
+  if (antesDeEditar) {
+    antesDeEditar = null;
+    return irPara(revisao);
   }
   irPara(atual + 1);
 }
 
 function voltar() {
-  if (voltarParaRevisao) {
-    voltarParaRevisao = false;
-    return irPara(passos.length - 1);
+  if (antesDeEditar) {
+    marcar('genero', antesDeEditar.genero);
+    prepararEstilo();
+    for (const [campo, original] of Object.entries(antesDeEditar)) marcar(campo, original);
+    $('[data-outro-vinculo]').hidden = valor('relacao') !== OUTRA;
+    $('[data-outra]').hidden = valor('ocasiao') !== OUTRA;
+    atualizarMedidor();
+    antesDeEditar = null;
+    return irPara(revisao);
   }
   if (atual > 0) irPara(atual - 1);
+}
+
+/* ---------- Filme e exemplo do catálogo ---------- */
+
+function assistir(avulso) {
+  if (avulso) antesDoFilme = atual;
+  if (!dialog.open) dialog.showModal();
+  irPara(indiceDe('filme'));
+  $('.transcricao').open = false;
+  filme.currentTime = 0;
+  atualizarFilme();
+  if (!avulso) filme.play().catch(() => {
+    // Se o navegador bloquear a reprodução, os controles nativos continuam disponíveis.
+    if (filme.error) $('[data-falha-filme]').hidden = false;
+  });
+}
+
+function atualizarFilme() {
+  const t = Math.floor(filme.currentTime);
+  $('[data-duracao-filme]').value = filme.currentTime;
+  $('[data-cena]').textContent = filme.ended ? 'Fim do vídeo' : t < 17 ? 'A lembrança' : t < 27 ? 'O refrão' : 'A história de vocês';
+  $('[data-relogio]').textContent = Number.isFinite(filme.duration)
+    ? '0:' + String(t).padStart(2, '0') + ' / 0:' + String(Math.floor(filme.duration)).padStart(2, '0') : '46 segundos';
+  atualizarAvancar();
+}
+
+for (const evento of ['timeupdate', 'loadedmetadata', 'play']) filme.addEventListener(evento, atualizarFilme);
+filme.addEventListener('error', () => { $('[data-falha-filme]').hidden = false; });
+filme.addEventListener('ended', () => {
+  atualizarFilme();
+  if (dialog.open && antesDoFilme === null && atual === indiceDe('filme')) irPara(indiceDe('exemplo'));
+});
+$('[data-assistir]').addEventListener('click', event => {
+  event.preventDefault();
+  assistir(true);
+  filme.play().catch(() => {});
+});
+
+function mostrarExemplo() {
+  const genero = valor('genero');
+  const escolha = catalogo[genero];
+  $('[data-titulo-exemplo]').textContent = escolha.nome;
+  $('[data-exemplo]').textContent = escolha.faixa;
+  $('[data-autor]').textContent = escolha.dedicacao;
+  $('[data-capa-exemplo]').className = 'capa ' + genero;
+  $('[data-ouvir-exemplo]').dataset.amostra = genero;
+  $('[data-falha-exemplo]').hidden = true;
+  selecionarFaixa(genero);
 }
 
 /* ---------- Revisão ---------- */
@@ -222,23 +301,25 @@ function montarRevisao() {
   const b = briefing();
   const perfil = catalogo[b.genero];
   const linhas = [
+    ['Para', b.relacao, 'pessoa'],
+    ['Nome', b.nome + (b.pronuncia ? ' (' + b.pronuncia + ')' : ''), 'nome'],
     ['Ocasião', b.ocasiao, 'ocasiao'],
-    ['Para', `${b.nome} · ${b.relacao}${b.pronuncia ? ` (pronuncia-se ${b.pronuncia})` : ''}`, 'pessoa'],
+    ['Estilo e voz', [perfil.nome, b.vozes || 'Voz a escolher'].join(' · '), 'genero'],
+    ['Qualidades', b.qualidades || 'Sem detalhes', 'qualidades'],
     ['Lembrança', b.lembranca, 'lembranca'],
-    ['Detalhe', b.frase || 'A curadoria escolhe a partir da lembrança', 'lembranca'],
-    ['Estilo', perfil?.nome, 'genero'],
-    ['Clima', b.clima || 'Escolha por mim', 'som'],
-    ['Som', [b.vozes, b.arranjo, b.dinamica].filter(Boolean).join(' · ') || 'Escolha por mim', 'som'],
-    ['Referências', [b.artistas, b.faixaReferencia, b.referencias].filter(Boolean).join(' · ') || 'Nenhuma', 'som']
+    ['Mensagem', b.mensagem || 'Sem recado', 'mensagem'],
+    ...(b.frase ? [['Frase exata', b.frase, 'mensagem']] : []),
+    ['Referências', [b.artistas, b.faixaReferencia, b.referencias].filter(Boolean).join(' · ') || 'Nenhuma', 'som'],
+    ['Arranjo', [b.clima, b.arranjo, b.dinamica].filter(Boolean).join(' · ') || 'Escolha por mim', 'som']
   ];
   $('[data-revisao]').replaceChildren(...linhas.map(([rotulo, texto, passo]) => {
     const linha = document.createElement('div');
     const editar = Object.assign(document.createElement('button'), { type: 'button', className: 'editar', textContent: 'Editar' });
     editar.setAttribute('aria-label', `Editar ${rotulo.toLowerCase()}`);
     editar.addEventListener('click', () => {
-      voltarParaRevisao = true;
-      if (rotulo === 'Som') $('.extras').open = true;
-      irPara(passos.findIndex(p => p.dataset.q === passo));
+      antesDeEditar = Object.fromEntries(new FormData(quiz));
+      if (rotulo === 'Arranjo') $('.extras').open = true;
+      irPara(indiceDe(passo));
     });
     linha.append(
       Object.assign(document.createElement('dt'), { textContent: rotulo }),
@@ -251,15 +332,21 @@ function montarRevisao() {
 
 /* ---------- Lembrança ---------- */
 
+function inicioIncompleto(texto) {
+  const inicios = $$('[data-gatilho]').map(b => b.dataset.gatilho.trim());
+  return texto.split('\n').some(linha => inicios.includes(linha.trim()));
+}
+
 function atualizarMedidor() {
   const texto = valor('lembranca');
   const medidor = $('[data-medidor]');
   const temDetalhe = /["“”'‘’:]|\d|sempre|toda|domingo|casa|rua|igreja|cozinha|varanda/i.test(texto);
   let nivel = 0;
-  let mensagem = 'Comece a contar…';
+  let mensagem = 'Escreva pelo menos 20 caracteres.';
   if (texto.length >= 20) { nivel = 1; mensagem = 'Bom começo. Que tal um lugar ou uma frase de vocês?'; }
   if (texto.length >= 80 || (texto.length >= 50 && temDetalhe)) { nivel = 2; mensagem = 'Está ficando bonito. Mais um detalhe concreto deixa o refrão único.'; }
-  if (texto.length >= 160 && temDetalhe) { nivel = 3; mensagem = 'Perfeito, isso vira refrão.'; }
+  if (texto.length >= 160 && temDetalhe) { nivel = 3; mensagem = 'Releia a cena e confira os detalhes.'; }
+  if (inicioIncompleto(texto)) { nivel = 0; mensagem = 'Complete a frase com uma lembrança sua.'; }
   medidor.dataset.nivel = nivel;
   $('[data-medidor-nivel]').style.width = `${[4, 35, 70, 100][nivel]}%`;
   const elementoTexto = $('[data-medidor-texto]');
@@ -269,7 +356,8 @@ function atualizarMedidor() {
 
 function inserirGatilho(inicio) {
   const campo = quiz.elements.lembranca;
-  const atualTexto = campo.value.trimEnd();
+  const atualTexto = campo.value.split('\n').filter(linha => !inicioIncompleto(linha)).join('\n').trimEnd();
+  if (atualTexto.length + inicio.length + 1 > campo.maxLength) return campo.focus();
   campo.value = atualTexto ? `${atualTexto}\n${inicio}` : inicio;
   campo.focus();
   campo.setSelectionRange(campo.value.length, campo.value.length);
@@ -321,11 +409,17 @@ function atualizarBotoesAmostra() {
 
 function progressoAmostra() {
   const t = Math.min(30, amostra.currentTime || 0);
-  posicao.value = t;
+  posicaoExemplo.value = posicao.value = t;
+  $('[data-tempo-exemplo]').textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
   $('[data-tempo]').textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
-  const barras = $('[data-picos]').children;
-  for (let i = 0; i < barras.length; i++) barras[i].classList.toggle('passou', i < t * barras.length / 30);
+  for (const onda of [picos, picosExemplo]) {
+    const barras = onda.children;
+    for (let i = 0; i < barras.length; i++) barras[i].classList.toggle('passou', i < t * barras.length / 30);
+  }
 }
+
+const picos = $('[data-picos]');
+const picosExemplo = $('[data-picos-exemplo]');
 
 function selecionarFaixa(genero) {
   selecionada = genero;
@@ -336,21 +430,22 @@ function selecionarFaixa(genero) {
   $('[data-faixa]').textContent = perfil.faixa;
   $('[data-meta]').textContent = perfil.dedicacao + ' · ' + perfil.nome.split(' ')[0];
   // Intensidades de 72 trechos de cada gravação, em escala hexadecimal.
-  $('[data-picos]').replaceChildren(...Array.from(perfil.onda, valor => {
+  picos.replaceChildren(...Array.from(perfil.onda, valor => {
     const barra = document.createElement('i');
     barra.style.height = Math.max(10, parseInt(valor, 16) * 100 / 15) + '%';
     return barra;
   }));
+  picosExemplo.replaceChildren(...Array.from(picos.children, b => b.cloneNode()));
   progressoAmostra();
   atualizarBotoesAmostra();
 }
 
 function alternarAmostra(genero) {
-  $('[data-falha-audio]').hidden = $('[data-falha-quiz]').hidden = true;
+  $('[data-falha-audio]').hidden = $('[data-falha-quiz]').hidden = $('[data-falha-exemplo]').hidden = true;
   if (selecionada === genero && !amostra.paused) return amostra.pause();
   if (selecionada !== genero || amostra.error) selecionarFaixa(genero);
   amostra.play().catch(error => {
-    if (error.name !== 'AbortError') $(dialog.open ? '[data-falha-quiz]' : '[data-falha-audio]').hidden = false;
+    if (error.name !== 'AbortError') $(dialog.open ? (atual === indiceDe('exemplo') ? '[data-falha-exemplo]' : '[data-falha-quiz]') : '[data-falha-audio]').hidden = false;
   });
 }
 
@@ -362,9 +457,9 @@ montarAlbuns();
 selecionarFaixa(selecionada);
 for (const evento of ['play', 'pause', 'ended']) amostra.addEventListener(evento, atualizarBotoesAmostra);
 amostra.addEventListener('timeupdate', progressoAmostra);
-posicao.addEventListener('input', () => {
+for (const controle of [posicao, posicaoExemplo]) controle.addEventListener('input', () => {
   if (!amostra.readyState) amostra.preload = 'metadata';
-  amostra.currentTime = Number(posicao.value);
+  amostra.currentTime = Number(controle.value);
   progressoAmostra();
 });
 for (const botao of $$('[data-trocar]')) {
@@ -391,7 +486,9 @@ for (const botao of $$('[data-abrir]')) botao.addEventListener('click', abrir);
 $('[data-fechar]').addEventListener('click', fechar);
 dialog.addEventListener('close', () => {
   pararAmostra();
-  for (const chip of $$('[data-relacoes] button')) chip.hidden = false;
+  filme.pause();
+  if (atual > revisao) atual = antesDoFilme ?? revisao;
+  antesDoFilme = null;
   atualizarCtas();
 });
 botaoAvancar.addEventListener('click', avancar);
@@ -401,9 +498,16 @@ botaoVoltar.addEventListener('click', voltar);
 quiz.addEventListener('submit', event => event.preventDefault());
 quiz.addEventListener('reset', () => {
   queueMicrotask(() => {
-    voltarParaRevisao = false;
+    antesDeEditar = null;
     $('[data-outra]').hidden = true;
-    for (const chip of $$('[data-relacoes] button')) chip.hidden = false;
+    $('[data-revisao]').replaceChildren();
+    for (const titulo of $$('[data-com-nome]')) {
+      if (titulo.dataset.padrao) titulo.textContent = titulo.dataset.padrao;
+    }
+    $('[data-outro-vinculo]').hidden = true;
+    $('[data-pronuncia]').open = false;
+    $('[data-vozes]').hidden = true;
+    for (const tipo of ['vozes', 'clima', 'arranjo', 'dinamica']) $('[data-opcoes="' + tipo + '"]').replaceChildren();
     $('.extras').open = false;
     atualizarMedidor();
     irPara(0);
@@ -418,16 +522,23 @@ quiz.addEventListener('keydown', event => {
 quiz.addEventListener('pointerdown', event => { toqueRecente = Boolean(event.target.closest('[data-auto] label')); });
 quiz.addEventListener('change', event => {
   const { name, value } = event.target;
+  if (name === 'relacao') {
+    $('[data-outro-vinculo]').hidden = value !== OUTRA;
+    if (value === OUTRA) quiz.elements.relacao_outra.focus();
+  }
   if (name === 'ocasiao') {
     const outra = value === OUTRA;
     $('[data-outra]').hidden = !outra;
     if (outra) quiz.elements.ocasiao_outra.focus();
   }
-  if (name === 'genero') prepararEstilo();
+  if (name === 'genero') {
+    prepararEstilo();
+    $('[data-vozes]').scrollIntoView({ block: 'nearest' });
+  }
   limparErro();
   const auto = event.target.closest('[data-auto]') && toqueRecente && value !== OUTRA;
   toqueRecente = false;
-  if (auto && !voltarParaRevisao) setTimeout(() => {
+  if (auto && !antesDeEditar) setTimeout(() => {
     if (dialog.open && !quiz.hidden && passos[atual].contains(event.target) && event.target.checked) avancar();
   }, reduzMovimento ? 0 : 220);
 });
@@ -437,14 +548,12 @@ quiz.addEventListener('input', event => {
   atualizarAvancar();
 });
 
-$('[data-relacoes]').replaceChildren(...relacoes.map(relacao => {
-  const botao = Object.assign(document.createElement('button'), { type: 'button', textContent: relacao });
-  botao.addEventListener('click', () => {
-    quiz.elements.relacao.value = relacao;
-    quiz.elements.relacao.removeAttribute('aria-invalid');
-  });
-  return botao;
-}));
+function tituloVinculo(vinculo) {
+  const texto = vinculo === 'meu amor' ? vinculo : vinculo.split(' ').slice(1).join(' ');
+  return texto[0].toUpperCase() + texto.slice(1);
+}
+$('[data-relacoes]').replaceChildren(...relacoes.map(r => chip('relacao', r, tituloVinculo(r))), chip('relacao', OUTRA, 'Outra pessoa'));
+$('[data-opcoes="ocasiao"]').replaceChildren(...ocasioes.map(o => chip('ocasiao', o, o)), chip('ocasiao', OUTRA, 'Outra ocasião'));
 for (const botao of $$('[data-gatilho]')) botao.addEventListener('click', () => inserirGatilho(botao.dataset.gatilho));
 for (const botao of $$('[data-amostra]')) {
   botao.addEventListener('click', event => {
@@ -468,11 +577,15 @@ function vibrar() {
 
 for (const botao of $$('[data-relacao]')) {
   botao.addEventListener('click', () => {
-    const filhos = botao.hasAttribute('data-filhos');
-    for (const chip of $$('[data-relacoes] button')) chip.hidden = filhos && !['minha filha', 'meu filho'].includes(chip.textContent);
-    quiz.elements.relacao.value = botao.dataset.relacao;
-    atual = 0;
-    voltarParaRevisao = false;
+    const vinculo = botao.dataset.relacao;
+    if (vinculo) marcar('relacao', vinculo);
+    else for (const radio of quiz.elements.relacao) radio.checked = false;
+    $('[data-outro-vinculo]').hidden = true;
+    for (const opcao of $$('[data-relacoes] label')) {
+      opcao.style.order = botao.hasAttribute('data-filhos') && ['minha filha','meu filho'].includes(opcao.firstChild.value) ? '-1' : '';
+    }
+    atual = vinculo ? indiceDe('nome') : 0;
+    antesDeEditar = null;
     vibrar();
     abrir();
   });
@@ -511,6 +624,7 @@ for (const alvo of $$('[data-observar-cta]')) observarCtas.observe(alvo);
 /* ---------- Início ---------- */
 
 for (const price of $$('[data-price]')) price.textContent = dinheiro.format(preco / 100);
-preencherCartoes('ocasiao', ocasioes, { porMim: false, outra: true });
+if (location.hash === '#video') assistir(true);
+if (location.hash === '#triagem') abrir();
 atualizarMedidor();
 atualizarCtas();

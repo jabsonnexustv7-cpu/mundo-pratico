@@ -121,6 +121,7 @@ h1 em {font-weight:460;letter-spacing:-.052em}
 .passos li + li::before {content:"";position:absolute;top:27px;right:calc(50% + 50px);width:calc(100% - 52px);border-top:1px dashed #dbafa7}
 h3 {font-size:1.21rem;letter-spacing:-.03em;margin:17px 0 8px}
 .passos li p {max-width:330px;margin:auto;line-height:1.58;color:var(--texto)}
+[data-assistir] {display:inline-flex;align-items:center;gap:9px;margin-top:32px;color:#aa1839;border-bottom:1px solid #d8899c;font-size:.94rem;font-weight:650;padding-block:9px}
 .informacoes {display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:9%;padding-block:88px}
 .oferta {display:grid;gap:12px;padding:clamp(24px,3vw,44px);border-radius:26px;background:var(--escuro);color:white}
 .oferta > svg {font-size:1.55rem;color:#ff95a9;margin-bottom:10px}
@@ -155,6 +156,27 @@ footer .marca svg {width:34px}
 .quiz-corpo {overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:32px;overflow-wrap:anywhere;scrollbar-width:thin}
 .quiz-corpo section {display:grid;gap:18px;animation:entrar .3s ease-out}
 .quiz-corpo h2 {font-size:clamp(2rem,5vw,2.45rem);outline:none}
+.quiz:has(:where([data-q=nome],[data-q=qualidades],[data-q=mensagem],[data-q=ocasiao],[data-q=pessoa]):not([hidden])) {height:min(92dvh,645px)}
+.vinculos {gap:10px}
+.vinculos label {font-size:.96rem;min-height:44px;padding-inline:18px}
+.vinculos label:has(:checked) {background:var(--rosa);color:white}
+.quiz-corpo .cinema {justify-items:center;text-align:center;gap:12px}
+.cinema h2 {font-size:clamp(1.9rem,4vw,2.2rem)}
+.cinema video, .tempo-filme, .cinema progress {width:min(100%,470px, max(265px, 92dvh - 380px))}
+.cinema progress {accent-color:var(--rosa);height:7px;display:block;margin-top:-5px}
+.cinema video {height:auto;aspect-ratio:1;display:block;object-fit:contain;background:#29161d;border-radius:21px;box-shadow:0 10px 26px #32182320}
+.tempo-filme {display:flex;align-items:center;justify-content:space-between;font-weight:650;color:var(--texto);font-size:.86rem}
+[data-relogio], [data-tempo-exemplo] {font-variant-numeric:tabular-nums;color:var(--rosa)}
+.cinema .ajuda {max-width:380px;font-size:.84rem}
+.transcricao {width:min(100%,470px);color:var(--texto);text-align:left;font-size:.9rem}
+.transcricao summary {justify-content:center;gap:8px;padding:0;color:var(--rosa)}
+.transcricao summary::after {font-size:1.12rem}
+.transcricao p {margin-top:10px}
+.faixa-final {display:grid;align-items:center;gap:14px;grid-template-columns:minmax(0,1fr) auto;width:min(100%,375px);padding:17px;border-radius:22px;background:white;border:1px solid var(--linha);text-align:left;box-shadow:0 7px 22px #4a1c2910}
+.faixa-final .capa {grid-column:1/-1;place-self:center;width:min(100%,clamp(135px,28dvh,238px));border-radius:15px;box-shadow:0 5px 14px #36192418}
+.faixa-final strong {display:block;font:600 1.55rem/1.13 var(--serifa);letter-spacing:-.025em}
+.faixa-final p {font-size:.89rem;color:var(--texto)}
+.faixa-final .linha-audio {gap:9px}
 @keyframes entrar {from {opacity:0;transform:translateY(10px)}}
 .passo-rotulo, .resumo dt {font-size:.77rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--rosa)}
 .ajuda {color:var(--texto);font-size:.935rem}
@@ -282,7 +304,7 @@ textarea {resize:vertical;line-height:1.6}
   .barra-fixa {display:flex;position:fixed;bottom:0;left:0;right:0;z-index:2;background:var(--fundo);border-top:1px solid var(--linha);padding:10px var(--margem) calc(10px + var(--safe));transform:translateY(101%);transition:transform .25s}
   .barra-fixa.visivel {transform:none}
   .barra-fixa button {width:100%;min-height:48px;font-size:.97rem}
-  .quiz {width:100%;height:100dvh;border-radius:0}
+  .quiz, .quiz:has([data-q]:not([hidden])) {width:100%;height:100dvh;border-radius:0}
   .quiz-topo, .quiz-acoes {gap:14px;padding-inline:18px}
   .quiz-topo {padding-block:max(10px,env(safe-area-inset-top)) 10px}
   .quiz-topo .marca span {display:none}
@@ -292,6 +314,11 @@ textarea {resize:vertical;line-height:1.6}
   .principal {min-height:48px;padding-inline:18px;font-size:.97rem}
   .chips button, .chips label {padding:8px 13px}
   .quiz-corpo section {gap:15px}
+  .vinculos {gap:8px}
+  .vinculos label {font-size:.93rem;min-height:43px}
+  .faixa-final {padding:14px;gap:12px}
+  .faixa-final strong {font-size:1.32rem}
+  .cinema video, .tempo-filme, .cinema progress {width:min(100%,460px, max(240px, 100dvh - 348px))}
 }
 @media (max-width:500px) {
   .destinos > div {gap:6px;display:grid;grid-template-columns:1.38fr repeat(2,1fr) 1fr 1fr}

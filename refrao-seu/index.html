@@ -10,8 +10,8 @@
   <link rel="icon" href="./img/icone.svg">
   <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css">
-  <script type="module" src="./app.js?v=b252a0246d"></script>
+  <link rel="stylesheet" href="./estilos.css?v=698c581c36">
+  <script type="module" src="./app.js?v=698c581c36"></script>
 </head>
 <body>
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -108,6 +108,7 @@
           <li><span>02</span><h3>Dê o seu tom</h3><p>Escolha o estilo e a voz. A gente escreve o refrão e você pode editar cada verso antes da gravação.</p></li>
           <li><span>03</span><h3>Ouça o refrão</h3><p>São 30 segundos grátis. Você decide se quer manter a prévia ou deixar um pedido de ajuste.</p></li>
         </ol>
+        <a href="#video" data-assistir><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></svg>Assista à história de Café pra Dois</a>
       </div>
     </section>
     <div class="limite informacoes">
@@ -142,7 +143,7 @@
     <div class="quiz-topo">
       <span class="marca"><svg aria-hidden="true"><use href="#logo"/></svg><span>Refrão <em>Seu</em></span></span>
       <div class="progresso">
-        <p data-contagem>Pergunta 1 de 5</p>
+        <p data-contagem>Pergunta 1 de 8</p>
         <div class="barra" aria-hidden="true"><span data-barra></span></div>
       </div>
       <button type="button" class="fechar" data-fechar aria-label="Fechar simulação">✕</button>
@@ -151,62 +152,88 @@
     <div class="quiz-corpo" data-corpo>
       <form id="quiz" novalidate autocomplete="off">
         <section data-q="pessoa">
-          <p class="passo-rotulo">Simulação</p>
+          <p class="passo-rotulo">A homenagem</p>
           <h2>Pra quem é a música?</h2>
-          <p class="ajuda">Experimente com dados fictícios. As respostas ficam nesta aba, sem envio ou gravação.</p>
-          <label class="campo">Nome ou apelido<input name="nome" maxlength="60" placeholder="Ex.: Ana, Dona Cida, Mozão" autocomplete="off"></label>
-          <label class="campo">Quem é essa pessoa pra você?<input name="relacao" maxlength="80" placeholder="Ex.: minha irmã" autocomplete="off"></label>
-          <div class="chips" data-relacoes aria-label="Sugestões de relação"></div>
-          <label class="campo"><span>Como se pronuncia o nome? <small>Opcional</small></span><input name="pronuncia" maxlength="70" placeholder="Ex.: ma-Í-ra" autocomplete="off"></label>
+          <p class="ajuda">Escolha quem você quer presentear. Use dados fictícios nesta simulação. As respostas ficam só nesta aba.</p>
+          <div class="chips vinculos" data-relacoes data-auto role="radiogroup" aria-label="Relação com a pessoa"></div>
+          <label class="campo" data-outro-vinculo hidden>Quem é essa pessoa pra você?<input name="relacao_outra" maxlength="80" placeholder="Minha professora de infância" autocomplete="off"></label>
+        </section>
+
+        <section data-q="nome" hidden>
+          <p class="passo-rotulo">O nome na letra</p>
+          <h2>Como você chama essa pessoa?</h2>
+          <p class="ajuda">Escreva o nome ou o apelido do jeito que você quer ouvir na música.</p>
+          <label class="campo">Nome ou apelido<input name="nome" maxlength="60" placeholder="Ana, Zé, Dona Rosa…" autocomplete="off"></label>
+          <details class="producao" data-pronuncia>
+            <summary>Quero explicar a pronúncia</summary>
+            <label class="campo">Como soa esse nome?<input name="pronuncia" maxlength="70" placeholder="Para Mayra, escreva ma-Í-ra" autocomplete="off"></label>
+          </details>
         </section>
 
         <section data-q="ocasiao" hidden>
-          <p class="passo-rotulo">A ocasião</p>
-          <h2 id="q-ocasiao" data-com-nome="Qual é a ocasião da música pra {nome}?">Pra qual momento é essa música?</h2>
-          <div class="cartoes" role="radiogroup" aria-labelledby="q-ocasiao" data-opcoes="ocasiao" data-auto></div>
-          <label class="campo" data-outra hidden>Qual é a ocasião?<input name="ocasiao_outra" maxlength="100" placeholder="Ex.: formatura da minha irmã" autocomplete="off"></label>
-        </section>
-
-        <section data-q="lembranca" hidden>
-          <p class="passo-rotulo">A história</p>
-          <h2 data-com-nome="Qual lembrança com {nome} precisa entrar no refrão?">Qual lembrança precisa entrar no refrão?</h2>
-          <p class="ajuda">Quanto mais concreta, melhor. Um lugar, um hábito, uma frase que só vocês entendem.</p>
-          <div class="chips" data-gatilhos aria-label="Ideias para começar">
-            <button type="button" data-gatilho="Um lugar que é só de vocês: ">Um lugar</button>
-            <button type="button" data-gatilho="Uma frase que vocês sempre dizem: ">Uma frase</button>
-            <button type="button" data-gatilho="Um momento que marcou: ">Um momento</button>
-            <button type="button" data-gatilho="Um jeito que é a cara dessa pessoa: ">Um jeito</button>
-          </div>
-          <label class="campo"><span class="sr-only">Sua lembrança</span>
-            <textarea name="lembranca" rows="6" maxlength="650" placeholder="Ex.: a gente cantava na varanda nas noites de domingo, ela sempre desafinava no refrão e ria."></textarea>
-          </label>
-          <div class="medidor" data-medidor>
-            <div class="medidor-barra" aria-hidden="true"><span data-medidor-nivel></span></div>
-            <p aria-live="polite" data-medidor-texto>Comece a contar…</p>
-            <p class="contador" data-contador>0/650</p>
-          </div>
-          <label class="campo"><span>Uma frase que precisa entrar na letra <small>Opcional</small></span><input name="frase" maxlength="120" placeholder="Ex.: Só mais uma volta" autocomplete="off"></label>
+          <p class="passo-rotulo">O motivo</p>
+          <h2 data-com-nome="Qual é a ocasião da homenagem a {nome}?">Qual é a ocasião?</h2>
+          <div class="chips vinculos" data-opcoes="ocasiao" data-auto role="radiogroup" aria-label="Ocasião"></div>
+          <label class="campo" data-outra hidden>Que ocasião você quer marcar?<input name="ocasiao_outra" maxlength="100" placeholder="A volta pra casa depois de uma viagem" autocomplete="off"></label>
         </section>
 
         <section data-q="genero" hidden>
-          <p class="passo-rotulo">O estilo</p>
-          <h2 id="q-genero" data-com-nome="Como a música pra {nome} deve soar?">Como essa história deve soar?</h2>
-          <p class="ajuda">Ouça os exemplos e escolha o estilo do seu refrão.</p>
+          <p class="passo-rotulo">O som</p>
+          <h2 id="q-genero" data-com-nome="Que som combina com {nome}?">Qual é o estilo da música?</h2>
+          <p class="ajuda">Toque na capa para ouvir um exemplo. Selecione o estilo pelo nome.</p>
           <div class="generos" role="radiogroup" aria-labelledby="q-genero"></div>
           <p class="erro" data-falha-quiz role="alert" hidden>Não foi possível tocar essa amostra. Tente de novo.</p>
+          <fieldset class="grupo" data-vozes hidden><legend>Quem canta?</legend><div class="chips seletor" data-opcoes="vozes"></div></fieldset>
+        </section>
+
+        <section data-q="qualidades" hidden>
+          <p class="passo-rotulo">O jeito de ser</p>
+          <h2 data-com-nome="O que você mais admira em {nome}?">O que torna essa pessoa especial?</h2>
+          <p class="ajuda">Pense num gesto que diz muito sobre essa pessoa. Uma ou duas frases bastam.</p>
+          <label class="campo"><span>Um jeito só dessa pessoa <small>Opcional</small></span>
+            <textarea name="qualidades" rows="4" maxlength="260" placeholder="Ela percebe quando estou triste e senta do meu lado, mesmo sem eu pedir."></textarea>
+          </label>
+        </section>
+
+        <section data-q="lembranca" hidden>
+          <p class="passo-rotulo">A lembrança</p>
+          <h2 data-com-nome="Que momento com {nome} você quer guardar?">Que momento vocês viveram juntos?</h2>
+          <p class="ajuda">Escolha uma cena. Onde vocês estavam? O que aconteceu naquele dia?</p>
+          <div class="chips" data-gatilhos aria-label="Ideias para começar">
+            <button type="button" data-gatilho="Eu lembro daquele dia em que ">Um dia marcante</button>
+            <button type="button" data-gatilho="Toda vez que a gente ">Um costume</button>
+            <button type="button" data-gatilho="Quando penso naquele lugar, lembro de ">Um lugar</button>
+          </div>
+          <label class="campo"><span class="sr-only">Sua lembrança</span>
+            <textarea name="lembranca" rows="5" maxlength="650" placeholder="Todo domingo ela passava café pra dois. Hoje, mesmo morando longe, ainda ponho duas xícaras na mesa."></textarea>
+          </label>
+          <div class="medidor" data-medidor>
+            <div class="medidor-barra" aria-hidden="true"><span data-medidor-nivel></span></div>
+            <p aria-live="polite" data-medidor-texto>Escreva pelo menos 20 caracteres.</p>
+            <p class="contador" data-contador>0/650</p>
+          </div>
+        </section>
+
+        <section data-q="mensagem" hidden>
+          <p class="passo-rotulo">O recado</p>
+          <h2 data-com-nome="O que você quer dizer a {nome}?">Que mensagem quer deixar?</h2>
+          <p class="ajuda">Fale como se a pessoa estivesse aqui, ouvindo você agora.</p>
+          <label class="campo"><span>Sua mensagem <small>Opcional</small></span>
+            <textarea name="mensagem" rows="4" maxlength="300" placeholder="Queria que você soubesse que levo um pedacinho seu pra onde eu vou."></textarea>
+          </label>
+          <label class="campo"><span>Uma frase pra cantar exatamente assim <small>Opcional</small></span><input name="frase" maxlength="120" placeholder="Passei café pra dois" autocomplete="off"></label>
         </section>
 
         <section data-q="som" hidden>
-          <p class="passo-rotulo">Interpretação</p>
-          <h2>Qual voz combina com a história?</h2>
-          <fieldset class="grupo"><legend class="sr-only">Vozes</legend><div class="chips seletor" data-opcoes="vozes"></div></fieldset>
-          <fieldset class="grupo"><legend>Clima da música</legend><div class="chips seletor" data-opcoes="clima"></div></fieldset>
-          <label class="campo"><span>Artistas de referência <small>Opcional</small></span><input name="artistas" maxlength="120" placeholder="Até três nomes, separados por vírgula" autocomplete="off"></label>
-          <label class="campo"><span>Tem uma música em mente? <small>Opcional</small></span><input name="faixaReferencia" maxlength="120" placeholder="Nome da música e versão, se preferir" autocomplete="off"></label>
-          <label class="campo">O que você gosta nesse som?<input name="referencias" maxlength="180" placeholder="Ex.: as duas vozes juntas no refrão" autocomplete="off"></label>
-          <p class="ajuda">Essas referências vão orientar o arranjo e a interpretação. A música terá voz e letra originais.</p>
+          <p class="passo-rotulo">Inspiração musical</p>
+          <h2>Tem uma música em mente?</h2>
+          <p class="ajuda">Se quiser, indique uma referência. Ela ajuda a escolher o ritmo e a interpretação da sua música original.</p>
+          <label class="campo">Artistas de referência<input name="artistas" maxlength="120" placeholder="Até três nomes, separados por vírgula" autocomplete="off"></label>
+          <label class="campo">Nome da música ou versão<input name="faixaReferencia" maxlength="120" placeholder="Uma faixa de estúdio ou ao vivo" autocomplete="off"></label>
+          <label class="campo">O que você gosta nesse som?<input name="referencias" maxlength="180" placeholder="As duas vozes juntas no refrão" autocomplete="off"></label>
           <details class="producao extras">
-            <summary>Instrumentos e dinâmica</summary>
+            <summary>Escolher clima, instrumentos e dinâmica</summary>
+            <fieldset class="grupo"><legend>Clima da música</legend><div class="chips seletor" data-opcoes="clima"></div></fieldset>
             <fieldset class="grupo"><legend>Instrumentos</legend><div class="chips seletor" data-opcoes="arranjo"></div></fieldset>
             <fieldset class="grupo"><legend>Dinâmica</legend><div class="chips seletor" data-opcoes="dinamica"></div></fieldset>
           </details>
@@ -214,10 +241,47 @@
 
         <section data-q="revisao" hidden>
           <p class="passo-rotulo">Sua simulação</p>
-          <h2 data-com-nome="A música pra {nome}">Confira a sua história</h2>
-          <p class="ajuda">Este é o resumo da sua simulação. A criação de letras, a gravação e as compras ainda estão fechadas.</p>
+          <h2 data-com-nome="A homenagem a {nome}">Confira a sua história</h2>
+          <p class="ajuda">Confira os detalhes. A seguir, veja como uma lembrança virou música. A criação personalizada e as compras ainda estão fechadas.</p>
           <dl class="resumo" data-revisao></dl>
           <button type="reset" class="editar">Limpar respostas e recomeçar</button>
+        </section>
+
+        <section data-q="filme" class="cinema" hidden>
+          <h2>De uma lembrança <em>ao refrão.</em></h2>
+          <video data-filme controls playsinline preload="none" width="864" height="864" aria-label="Café pra Dois, uma história de mãe e filha" aria-describedby="credito-filme" poster="./img/cafe-pra-dois.webp" src="./video/cafe-pra-dois.mp4"></video>
+          <div class="tempo-filme"><span data-cena>Uma história de mãe e filha</span><span data-relogio></span></div>
+          <progress data-duracao-filme max="46" value="0" aria-label="Tempo de vídeo assistido"></progress>
+          <p class="ajuda" id="credito-filme">História fictícia · Narração e música com IA</p>
+          <details class="transcricao">
+            <summary>Ler a história</summary>
+            <p>Dá pra dizer “eu te amo” com uma xícara de café? A Dona Rosa usava duas. Uma pra ela. A outra, pra filha. Até que um dia, já morando longe, a filha se pegou fazendo igual.</p>
+            <p><em>“Mãe, Dona Rosa, olha eu aqui. Passei café pra dois.”</em></p>
+            <p>Pra quem ouve de fora, é só um café. Pra elas, é uma vida inteira na mesma mesa. E na sua história? Qual é o detalhe que só vocês vão reconhecer?</p>
+            <p>Refrão Seu. A história de vocês em uma música.</p>
+          </details>
+          <p class="erro" data-falha-filme hidden>O vídeo não abriu. Você pode seguir para os exemplos.</p>
+        </section>
+
+        <section data-q="exemplo" class="cinema" hidden>
+          <p class="passo-rotulo">Exemplo de 30 segundos</p>
+          <h2 data-titulo-exemplo>Ouça o estilo que você escolheu</h2>
+          <div class="faixa-final">
+            <div class="capa" data-capa-exemplo></div>
+            <div><strong data-exemplo></strong><p data-autor></p></div>
+            <button type="button" class="play" data-amostra="mpb" data-ouvir-exemplo></button>
+            <div class="linha-audio">
+              <span data-tempo-exemplo>0:00</span>
+              <div class="onda">
+                <div class="picos" data-picos-exemplo aria-hidden="true"></div>
+                <input type="range" min="0" max="30" step="0.1" value="0" aria-label="Posição do exemplo em segundos" data-posicao-exemplo>
+              </div>
+              <span>0:30</span>
+            </div>
+          </div>
+          <p class="erro" data-falha-exemplo hidden>Não foi possível ouvir o exemplo. Tente novamente.</p>
+          <p class="ajuda">Esta faixa faz parte do nosso catálogo. Sua história ficou só nesta aba. Nenhuma música foi gerada.</p>
+          <button type="reset" class="editar">Começar outra simulação</button>
         </section>
       </form>
 
