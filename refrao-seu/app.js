@@ -1,4 +1,4 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=698c581c36';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=e246c23174';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -624,7 +624,16 @@ for (const alvo of $$('[data-observar-cta]')) observarCtas.observe(alvo);
 /* ---------- Início ---------- */
 
 for (const price of $$('[data-price]')) price.textContent = dinheiro.format(preco / 100);
-if (location.hash === '#video') assistir(true);
-if (location.hash === '#triagem') abrir();
+function abrirPorLink() {
+  if (location.hash === '#video') {
+    if (antesDoFilme === null) assistir(true);
+  } else if (location.hash === '#triagem') {
+    atual = antesDoFilme ?? Math.min(atual, revisao);
+    antesDoFilme = null;
+    abrir();
+  }
+}
+window.addEventListener('hashchange', abrirPorLink);
+abrirPorLink();
 atualizarMedidor();
 atualizarCtas();
