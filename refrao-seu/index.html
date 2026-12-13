@@ -10,8 +10,8 @@
   <link rel="icon" href="./img/icone.svg">
   <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=e246c23174">
-  <script type="module" src="./app.js?v=e246c23174"></script>
+  <link rel="stylesheet" href="./estilos.css?v=732f8c816e">
+  <script type="module" src="./app.js?v=732f8c816e"></script>
 </head>
 <body>
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -71,12 +71,12 @@
           <div class="disco capa sertanejo" data-capa></div>
           <div class="faixa-info">
             <span class="micro"><svg aria-hidden="true"><use href="#fone"/></svg> Ouça um exemplo</span>
-            <strong data-faixa>Só Mais Uma Volta</strong>
-            <span data-meta>Pra Ana · Sertanejo</span>
+            <strong data-faixa>Metade pra Você</strong>
+            <span data-meta>Pra Malu · Sertanejo</span>
           </div>
           <div class="controles">
             <button type="button" data-trocar="-1" aria-label="Faixa anterior"><svg aria-hidden="true"><use href="#pular"/></svg></button>
-            <button type="button" class="play" data-amostra="sertanejo" data-play aria-pressed="false" aria-label="Ouvir Só Mais Uma Volta"></button>
+            <button type="button" class="play" data-amostra="sertanejo" data-play aria-pressed="false" aria-label="Ouvir Metade pra Você"></button>
             <button type="button" data-trocar="1" aria-label="Próxima faixa"><svg aria-hidden="true"><use href="#pular"/></svg></button>
           </div>
           <div class="linha-audio">
@@ -85,7 +85,7 @@
               <span class="picos" data-picos aria-hidden="true"></span>
               <input type="range" aria-label="Posição da amostra em segundos" min="0" value="0" max="30" step="0.1" data-posicao>
             </label>
-            <span>0:30</span>
+            <span data-total>3:07</span>
           </div>
           <span class="falha-audio" data-falha-audio role="alert" hidden>Não foi possível tocar. Tente de novo.</span>
         </div>
@@ -95,7 +95,7 @@
     <section class="limite exemplos" id="ouca" aria-labelledby="ouca-titulo">
       <div class="secao-topo">
         <h2 id="ouca-titulo">Histórias que viraram <em>música</em></h2>
-        <p><svg aria-hidden="true"><use href="#fone"/></svg> Amostras de 30 segundos</p>
+        <p><svg aria-hidden="true"><use href="#fone"/></svg> Toque para ouvir</p>
       </div>
       <div class="albuns" data-albuns></div>
     </section>
@@ -276,7 +276,7 @@
                 <div class="picos" data-picos-exemplo aria-hidden="true"></div>
                 <input type="range" min="0" max="30" step="0.1" value="0" aria-label="Posição do exemplo em segundos" data-posicao-exemplo>
               </div>
-              <span>0:30</span>
+              <span data-total-exemplo>0:30</span>
             </div>
           </div>
           <p class="erro" data-falha-exemplo hidden>Não foi possível ouvir o exemplo. Tente novamente.</p>

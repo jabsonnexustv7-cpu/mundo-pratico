@@ -5,11 +5,12 @@ const solo = ['Voz solo', 'Voz feminina', 'Voz masculina'];
 export const catalogo = {
   sertanejo: {
     nome: 'Sertanejo universitário',
-    amostra: './audio/sertanejo.mp3?v=8a81d27a',
-    onda: '7fdbcbbdfe8abbcbc9babdbe8accbbbbcbadcebcca6bcdcabcabacccccbbaddcc8742111',
-    faixa: 'Só Mais Uma Volta',
-    dedicacao: 'Pra Ana',
-    som: 'Dupla, violão de aço e banda de show.',
+    amostra: './audio/sertanejo.mp3?v=6cbda278',
+    segundos: 187.6,
+    onda: '78888777687689a65879998999aaa9aab88779bbaaaab997a9babaabbb88aac9ccccdeeb',
+    faixa: 'Metade pra Você',
+    dedicacao: 'Pra Malu',
+    som: 'Dupla masculina, violão de aço e banda de show.',
     climas: ['Romântico', 'Sofrência', 'Refrão de show'],
     vozes: [...solo, 'Dupla em harmonia', 'Dupla masculina'],
     arranjos: ['Violão e sanfona', 'Violão e banda de show', 'Violão acústico']

@@ -1,4 +1,4 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=e246c23174';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=732f8c816e';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -407,14 +407,18 @@ function atualizarBotoesAmostra() {
   }
 }
 
+const minutos = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
 function progressoAmostra() {
-  const t = Math.min(30, amostra.currentTime || 0);
+  const total = catalogo[selecionada].segundos ?? 30;
+  const t = Math.min(total, amostra.currentTime || 0);
+  posicaoExemplo.max = posicao.max = total;
   posicaoExemplo.value = posicao.value = t;
-  $('[data-tempo-exemplo]').textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
-  $('[data-tempo]').textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
+  $('[data-tempo-exemplo]').textContent = $('[data-tempo]').textContent = minutos(t);
+  $('[data-total-exemplo]').textContent = $('[data-total]').textContent = minutos(total);
   for (const onda of [picos, picosExemplo]) {
     const barras = onda.children;
-    for (let i = 0; i < barras.length; i++) barras[i].classList.toggle('passou', i < t * barras.length / 30);
+    for (let i = 0; i < barras.length; i++) barras[i].classList.toggle('passou', i < t * barras.length / total);
   }
 }
 
