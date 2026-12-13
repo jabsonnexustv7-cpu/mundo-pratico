@@ -1,4 +1,5 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=088f4d7565';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=8fda72e37d';
+import { medir } from './medicao.js?v=8fda72e37d';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -28,6 +29,7 @@ let revisaoAssistida = null;
 let atual = 0;
 // A loja pede o contato antes do vídeo. Sem compra, a etapa não aparece.
 let pedeContato = null;
+let inicioMedido = false;
 // Na vitrine, a criação acontece no site de vendas.
 const loja = document.documentElement.dataset.loja;
 let antesDeEditar = null;
@@ -194,6 +196,8 @@ function abrir() {
     return location.assign(loja + '#triagem' + vinculo);
   }
   if (!dialog.open) dialog.showModal();
+  if (!inicioMedido) medir('InicioQuiz');
+  inicioMedido = true;
   irPara(atual);
 }
 
@@ -773,6 +777,12 @@ function abrirPorLink() {
   }
 }
 window.addEventListener('hashchange', abrirPorLink);
+medir('PageView');
+if (loja) {
+  const politica = document.createElement('p');
+  politica.append(Object.assign(document.createElement('a'), { textContent: 'Política de privacidade', href: loja + 'privacidade' }));
+  $('footer .limite').append(politica);
+}
 abrirPorLink();
 atualizarMedidor();
 atualizarCtas();
