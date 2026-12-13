@@ -1,4 +1,4 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=732f8c816e';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=088f4d7565';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -18,11 +18,22 @@ const OUTRA = '__outra';
 const indiceDe = nome => passos.findIndex(p => p.dataset.q === nome);
 const revisao = indiceDe('revisao');
 const filme = $('[data-filme]');
+const tocarFilme = $('[data-tocar-filme]');
+const somFilme = $('[data-som-filme]');
+const falhaFilme = $('[data-falha-filme]');
+const duracaoFilme = $('[data-duracao-filme]');
 const posicaoExemplo = $('[data-posicao-exemplo]');
 let antesDoFilme = null;
+let revisaoAssistida = null;
 let atual = 0;
+// A loja pede o contato antes do vídeo. Sem compra, a etapa não aparece.
+let pedeContato = null;
+// Na vitrine, a criação acontece no site de vendas.
+const loja = document.documentElement.dataset.loja;
 let antesDeEditar = null;
 let toqueRecente = false;
+// Última etapa, depois do exemplo. O servidor com pagamentos troca por "Ir para o pagamento".
+let conclusao = { texto: 'Voltar aos exemplos', acao: irParaExemplos };
 
 /* ---------- Opções ---------- */
 
@@ -121,9 +132,9 @@ function focarTitulo(tela) {
 
 function textoAvancar() {
   const nome = passos[atual].dataset.q;
-  if (nome === 'revisao') return 'Assistir ao vídeo';
-  if (nome === 'filme') return antesDoFilme !== null ? 'Ouvir exemplos' : filme.ended ? 'Ouvir exemplo' : 'Pular vídeo';
-  if (nome === 'exemplo') return 'Mais exemplos';
+  if (nome === 'revisao') return exemploLiberado() ? 'Ouvir exemplo' : pedeContato ? 'Continuar' : 'Assistir ao vídeo';
+  if (nome === 'filme') return 'Ouvir exemplos';
+  if (nome === 'exemplo') return conclusao.texto;
   if (antesDeEditar) return 'Salvar e revisar';
   if (nome === 'som') return 'Revisar respostas';
   if (nome === 'qualidades' && !valor('qualidades')) return 'Pular';
@@ -132,17 +143,22 @@ function textoAvancar() {
 }
 
 function atualizarAvancar() {
+  const noFilme = atual === indiceDe('filme');
+  botaoAvancar.hidden = noFilme && (antesDoFilme === null || !filme.ended);
+  $('[data-espera-filme]').hidden = !noFilme || antesDoFilme !== null;
+  $('[data-acoes]').hidden = noFilme && antesDoFilme !== null && !filme.ended;
   botaoAvancar.firstChild.textContent = textoAvancar() + ' ';
 }
 
 function irPara(indice, focar = true) {
+  if (indice === indiceDe('exemplo') && !exemploLiberado()) return;
   pararAmostra();
   filme.pause();
   atual = indice;
   passos.forEach((passo, i) => { passo.hidden = i !== indice; });
   const nome = passos[indice].dataset.q;
   const pct = Math.min(100, Math.round(100 * (indice + 1) / revisao));
-  const etapas = { revisao: 'Revisão final', filme: 'Café pra Dois', exemplo: 'Seu estilo' };
+  const etapas = { revisao: 'Revisão final', contato: 'Seu contato', filme: 'Por que presentear com música?', exemplo: 'Seu estilo' };
   contagem.textContent = etapas[nome] || `Pergunta ${indice + 1} de ${revisao} · ${pct}%`;
   barra.parentElement.hidden = indice > revisao;
   barra.style.width = pct + '%';
@@ -155,6 +171,10 @@ function irPara(indice, focar = true) {
     $('h2', passos[indice]).textContent = relacoes.includes(vinculo)
       ? 'Como você chama ' + de + vinculo.split(' ').slice(1).join(' ') + '?'
       : 'Como você chama essa pessoa?';
+  }
+  if (nome === 'contato') {
+    $('[data-contato-ajuda]').textContent = `A música de ${valor('nome')} chega por e-mail, depois da compra e da sua aprovação da letra.`;
+    atualizarDestino();
   }
   if (nome === 'exemplo') mostrarExemplo();
   atualizarAvancar();
@@ -169,6 +189,10 @@ function irPara(indice, focar = true) {
 }
 
 function abrir() {
+  if (loja) {
+    const vinculo = relacoes.includes(valor('relacao')) ? '=' + encodeURIComponent(valor('relacao')) : '';
+    return location.assign(loja + '#triagem' + vinculo);
+  }
   if (!dialog.open) dialog.showModal();
   irPara(atual);
 }
@@ -177,6 +201,11 @@ function fechar() {
   pararAmostra();
   filme.pause();
   if (dialog.open) dialog.close();
+}
+
+function irParaExemplos() {
+  fechar();
+  $('#ouca').scrollIntoView({ block: 'start' });
 }
 
 /* ---------- Validação ---------- */
@@ -212,6 +241,9 @@ function validarPasso() {
       const artistas = valor('artistas').split(',').map(nome => nome.trim()).filter(Boolean);
       return exigir(artistas.length <= 3, 'Informe até três artistas.', f.artistas);
     }
+    case 'contato':
+      return exigir(valor('email') && f.email.validity.valid, 'Confira o seu e-mail.', f.email)
+        && exigir(/^[1-9]{2}9\d{8}$/.test(digitosDoTelefone(f.whatsapp.value)), 'Confira o WhatsApp com DDD, por exemplo (11) 91234-5678.', f.whatsapp);
     default:
       return true;
   }
@@ -219,12 +251,13 @@ function validarPasso() {
 
 function avancar() {
   const nome = passos[atual].dataset.q;
-  if (nome === 'revisao') return assistir(false);
-  if (nome === 'exemplo' || antesDoFilme !== null) {
-    fechar();
-    $('#ouca').scrollIntoView({ block: 'start' });
+  if (nome === 'revisao') return exemploLiberado() ? irPara(indiceDe('exemplo')) : pedeContato ? irPara(indiceDe('contato')) : assistir(false);
+  if (nome === 'contato') return validarPasso() && enviarContato();
+  if (nome === 'filme') {
+    if (antesDoFilme !== null && filme.ended) irParaExemplos();
     return;
   }
+  if (nome === 'exemplo') return exemploLiberado() && conclusao.acao();
   if (!validarPasso()) return;
   if (antesDeEditar) {
     antesDeEditar = null;
@@ -234,6 +267,7 @@ function avancar() {
 }
 
 function voltar() {
+  if (atual === indiceDe('exemplo')) return irPara(revisao);
   if (antesDeEditar) {
     marcar('genero', antesDeEditar.genero);
     prepararEstilo();
@@ -244,43 +278,132 @@ function voltar() {
     antesDeEditar = null;
     return irPara(revisao);
   }
+  if (atual === indiceDe('filme') && !pedeContato) return irPara(revisao);
   if (atual > 0) irPara(atual - 1);
+}
+
+/* ---------- Contato ---------- */
+
+// Aceita o número colado com +55 e guarda só DDD e celular.
+function digitosDoTelefone(texto) {
+  const digitos = texto.replace(/\D/g, '');
+  return (digitos.length > 11 && digitos.startsWith('55') ? digitos.slice(2) : digitos).slice(0, 11);
+}
+
+function formatarTelefone(texto) {
+  const d = digitosDoTelefone(texto);
+  if (d.length < 3) return d;
+  return `(${d.slice(0, 2)}) ${d.slice(2, 7)}${d.length > 7 ? '-' + d.slice(7) : ''}`;
+}
+
+async function enviarContato() {
+  botaoAvancar.disabled = true;
+  limparErro();
+  try {
+    await pedeContato();
+    if (dialog.open && atual === indiceDe('contato')) assistir(false);
+  } catch (error) {
+    mostrarErro(error instanceof TypeError || !error.message ? 'Não foi possível salvar. Confira a conexão e tente de novo.' : error.message);
+  } finally {
+    botaoAvancar.disabled = false;
+  }
+}
+
+function atualizarDestino() {
+  const { email } = quiz.elements;
+  const destino = $('[data-contato-destino]');
+  destino.hidden = !email.value.trim() || !email.validity.valid;
+  $('strong', destino).textContent = email.value.trim();
 }
 
 /* ---------- Filme e exemplo do catálogo ---------- */
 
+function exemploLiberado() {
+  return revisaoAssistida !== null && revisaoAssistida === JSON.stringify(briefing());
+}
+
 function assistir(avulso) {
-  if (avulso) antesDoFilme = atual;
+  antesDoFilme = avulso ? Math.min(atual, revisao) : null;
   if (!dialog.open) dialog.showModal();
+  $('[data-para]').textContent = avulso ? 'pra sempre' : 'pra ' + valor('nome');
   irPara(indiceDe('filme'));
   $('.transcricao').open = false;
-  filme.currentTime = 0;
+  falhaFilme.hidden = true;
+  filme.load(); // Zera também os intervalos assistidos no vídeo avulso.
+  $('[data-espera-exemplo]').hidden = avulso;
+  if (!avulso) {
+    // Na simulação, prepara a amostra já existente em paralelo, sem gerar nem tocar áudio.
+    $('[data-espera-exemplo] span').textContent = catalogo[valor('genero')].nome + ' · Exemplo';
+    amostra.preload = 'auto';
+    selecionarFaixa(valor('genero'));
+  }
   atualizarFilme();
-  if (!avulso) filme.play().catch(() => {
-    // Se o navegador bloquear a reprodução, os controles nativos continuam disponíveis.
-    if (filme.error) $('[data-falha-filme]').hidden = false;
-  });
+  if (!avulso) reproduzirFilme();
+}
+
+async function reproduzirFilme() {
+  if (!falhaFilme.hidden || filme.error) {
+    falhaFilme.hidden = true;
+    filme.load();
+  }
+  try {
+    await filme.play();
+  } catch (erro) {
+    // Se a reprodução automática for bloqueada, o botão de play continua disponível.
+    if (!['NotAllowedError', 'AbortError'].includes(erro.name)) falhaFilme.hidden = false;
+    atualizarFilme();
+  }
 }
 
 function atualizarFilme() {
-  const t = Math.floor(filme.currentTime);
-  $('[data-duracao-filme]').value = filme.currentTime;
-  $('[data-cena]').textContent = filme.ended ? 'Fim do vídeo' : t < 17 ? 'A lembrança' : t < 27 ? 'O refrão' : 'A história de vocês';
-  $('[data-relogio]').textContent = Number.isFinite(filme.duration)
-    ? '0:' + String(t).padStart(2, '0') + ' / 0:' + String(Math.floor(filme.duration)).padStart(2, '0') : '46 segundos';
+  if (atual !== indiceDe('filme')) return;
+  const t = filme.currentTime;
+  const tempo = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+  if (Number.isFinite(filme.duration) && filme.duration > 0) duracaoFilme.max = filme.duration;
+  duracaoFilme.value = t;
+  $('[data-cena]').textContent = filme.ended ? 'Fim do vídeo' : t < 12.5 ? 'O primeiro acorde' : t < 26 ? 'Um detalhe de vocês' : t < 42 ? 'A lembrança que fica' : 'Hora de ouvir';
+  $('[data-relogio]').textContent = tempo(t) + ' / ' + tempo(Math.round(duracaoFilme.max));
+  tocarFilme.setAttribute('aria-pressed', String(!filme.paused));
+  tocarFilme.setAttribute('aria-label', filme.paused ? 'Reproduzir vídeo' : 'Pausar vídeo');
+  somFilme.setAttribute('aria-pressed', String(filme.muted));
+  somFilme.setAttribute('aria-label', filme.muted ? 'Ativar som do vídeo' : 'Silenciar vídeo');
   atualizarAvancar();
 }
 
-for (const evento of ['timeupdate', 'loadedmetadata', 'play']) filme.addEventListener(evento, atualizarFilme);
-filme.addEventListener('error', () => { $('[data-falha-filme]').hidden = false; });
+// O relógio de parede e um salto até o último quadro não comprovam a reprodução.
+function assistidoDesdeInicio() {
+  const trechos = filme.played;
+  let ate = 0;
+  for (let i = 0; i < trechos.length && trechos.start(i) <= ate + 0.15; i++) ate = trechos.end(i);
+  return ate;
+}
+
+tocarFilme.addEventListener('click', () => filme.paused ? reproduzirFilme() : filme.pause());
+somFilme.addEventListener('click', () => { filme.muted = !filme.muted; });
+$('[data-repetir-filme]').addEventListener('click', reproduzirFilme);
+for (const evento of ['timeupdate', 'loadedmetadata', 'play', 'pause', 'volumechange']) filme.addEventListener(evento, atualizarFilme);
+filme.addEventListener('error', () => { falhaFilme.hidden = false; });
+filme.addEventListener('seeking', () => {
+  if (antesDoFilme !== null || atual !== indiceDe('filme')) return;
+  const visto = assistidoDesdeInicio();
+  if (filme.currentTime > visto + 0.15) filme.currentTime = visto;
+});
 filme.addEventListener('ended', () => {
+  if (!dialog.open || atual !== indiceDe('filme') || !filme.ended) return;
   atualizarFilme();
-  if (dialog.open && antesDoFilme === null && atual === indiceDe('filme')) irPara(indiceDe('exemplo'));
+  if (antesDoFilme !== null) return;
+  const visto = assistidoDesdeInicio();
+  if (!Number.isFinite(filme.duration) || visto < filme.duration - 0.15) {
+    filme.currentTime = visto;
+    return;
+  }
+  revisaoAssistida = JSON.stringify(briefing());
+  irPara(indiceDe('exemplo'));
 });
 $('[data-assistir]').addEventListener('click', event => {
   event.preventDefault();
   assistir(true);
-  filme.play().catch(() => {});
+  reproduzirFilme();
 });
 
 function mostrarExemplo() {
@@ -292,7 +415,8 @@ function mostrarExemplo() {
   $('[data-capa-exemplo]').className = 'capa ' + genero;
   $('[data-ouvir-exemplo]').dataset.amostra = genero;
   $('[data-falha-exemplo]').hidden = true;
-  selecionarFaixa(genero);
+  if (selecionada !== genero || amostra.error) selecionarFaixa(genero);
+  else amostra.currentTime = 0;
 }
 
 /* ---------- Revisão ---------- */
@@ -445,6 +569,7 @@ function selecionarFaixa(genero) {
 }
 
 function alternarAmostra(genero) {
+  if (dialog.open && atual === indiceDe('filme')) return;
   $('[data-falha-audio]').hidden = $('[data-falha-quiz]').hidden = $('[data-falha-exemplo]').hidden = true;
   if (selecionada === genero && !amostra.paused) return amostra.pause();
   if (selecionada !== genero || amostra.error) selecionarFaixa(genero);
@@ -502,6 +627,7 @@ botaoVoltar.addEventListener('click', voltar);
 quiz.addEventListener('submit', event => event.preventDefault());
 quiz.addEventListener('reset', () => {
   queueMicrotask(() => {
+    revisaoAssistida = null;
     antesDeEditar = null;
     $('[data-outra]').hidden = true;
     $('[data-revisao]').replaceChildren();
@@ -548,6 +674,9 @@ quiz.addEventListener('change', event => {
 });
 quiz.addEventListener('input', event => {
   if (event.target.name === 'lembranca') atualizarMedidor();
+  if (event.target.name === 'email') atualizarDestino();
+  // Apagar no meio do número não deve empurrar o cursor para o fim.
+  if (event.target.name === 'whatsapp' && event.target.selectionStart === event.target.value.length) event.target.value = formatarTelefone(event.target.value);
   if (event.target.getAttribute('aria-invalid')) event.target.removeAttribute('aria-invalid');
   atualizarAvancar();
 });
@@ -572,7 +701,7 @@ function atualizarCtas() {
   const continua = atual > 0 || pessoa;
   const texto = continua ? 'Continuar minha música' : 'Personalizar minha música';
   for (const botao of $$('[data-cta-nome], [data-cta-final], [data-cta-barra]')) botao.textContent = texto;
-  $('[data-cta-topo]').textContent = continua ? 'Continuar' : 'Simular pedido';
+  $('[data-cta-topo]').textContent = continua ? 'Continuar' : document.documentElement.dataset.cobranca === 'real' ? 'Criar música' : 'Simular pedido';
 }
 
 function vibrar() {
@@ -629,9 +758,15 @@ for (const alvo of $$('[data-observar-cta]')) observarCtas.observe(alvo);
 
 for (const price of $$('[data-price]')) price.textContent = dinheiro.format(preco / 100);
 function abrirPorLink() {
-  if (location.hash === '#video') {
+  // O parâmetro sobrevive ao formulário de acesso da Railway, que perde o fragmento.
+  if (location.hash === '#video' || (!location.hash && new URLSearchParams(location.search).get('ver') === 'video')) {
     if (antesDoFilme === null) assistir(true);
-  } else if (location.hash === '#triagem') {
+  } else if (/^#triagem(=|$)/.test(location.hash)) {
+    const vinculo = URL.parse('?v=' + location.hash.slice(9), location.href).searchParams.get('v');
+    if (relacoes.includes(vinculo) && !valor('relacao')) {
+      marcar('relacao', vinculo);
+      atual = Math.max(atual, indiceDe('nome'));
+    }
     atual = antesDoFilme ?? Math.min(atual, revisao);
     antesDoFilme = null;
     abrir();
@@ -641,3 +776,14 @@ window.addEventListener('hashchange', abrirPorLink);
 abrirPorLink();
 atualizarMedidor();
 atualizarCtas();
+
+export function definirConclusao(texto, acao) {
+  conclusao = { texto, acao };
+  atualizarAvancar();
+}
+export function pedirContato(salvar) {
+  pedeContato = salvar;
+  atualizarAvancar();
+}
+export const contato = () => ({ email: valor('email'), whatsapp: formatarTelefone(valor('whatsapp')) });
+export { briefing, mostrarErro, limparErro };

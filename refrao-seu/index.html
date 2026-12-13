@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-cobranca="real" data-loja="https://musica.mundopraticodigital.com.br/">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,11 +7,15 @@
   <meta name="theme-color" content="#fff9f5">
   <meta name="description" content="Dê uma música de presente. Conheça os estilos e ouça quatro exemplos de músicas personalizadas em português.">
   <title>Refrão Seu — Sua história em música</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Refrão Seu: a história de vocês em uma música">
+  <meta property="og:description" content="Uma música de presente, com o nome e as lembranças de quem você ama.">
+  <meta property="og:image" content="https://mundopraticodigital.com.br/refrao-seu/img/encontro.webp">
   <link rel="icon" href="./img/icone.svg">
   <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=732f8c816e">
-  <script type="module" src="./app.js?v=732f8c816e"></script>
+  <link rel="stylesheet" href="./estilos.css?v=088f4d7565">
+  <script type="module" src="./app.js?v=088f4d7565"></script>
 </head>
 <body>
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,7 +44,7 @@
         <a href="#preco">Preço</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
-      <button type="button" class="cta cta-topo" data-abrir><svg aria-hidden="true"><use href="#notas"/></svg><span data-cta-topo>Simular pedido</span></button>
+      <button type="button" class="cta cta-topo" data-abrir><svg aria-hidden="true"><use href="#notas"/></svg><span data-cta-topo><span data-so-teste>Simular pedido</span><span data-so-real>Criar música</span></span></button>
       <button type="button" class="menu" aria-label="Menu" aria-expanded="false" aria-controls="navegacao"><svg aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
   </header>
@@ -64,7 +68,8 @@
           </div>
           <div class="iniciar" data-observar-cta>
             <button type="button" class="cta" data-abrir><span data-cta-nome>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
-            <p><svg aria-hidden="true"><use href="#check"/></svg> Simulação grátis <svg aria-hidden="true"><use href="#check"/></svg> Gravações em breve</p>
+            <p data-so-teste><svg aria-hidden="true"><use href="#check"/></svg> Simulação grátis <svg aria-hidden="true"><use href="#check"/></svg> Gravações em breve</p>
+            <p data-so-real><svg aria-hidden="true"><use href="#check"/></svg> Letra aprovada por você <svg aria-hidden="true"><use href="#check"/></svg> Pix ou cartão</p>
           </div>
         </div>
         <div class="amostra" role="group" aria-label="Ouça um exemplo">
@@ -105,34 +110,34 @@
         <h2 id="como-titulo">Como <em>vai funcionar?</em></h2>
         <ol>
           <li><span>01</span><h3>Conte uma lembrança</h3><p>Um apelido, uma mania, a primeira viagem. Qual detalhe só vocês dois conhecem?</p></li>
-          <li><span>02</span><h3>Dê o seu tom</h3><p>Escolha o estilo e a voz. A gente escreve o refrão e você pode editar cada verso antes da gravação.</p></li>
-          <li><span>03</span><h3>Ouça o refrão</h3><p>São 30 segundos grátis. Você decide se quer manter a prévia ou deixar um pedido de ajuste.</p></li>
+          <li><span>02</span><h3>Dê o seu tom</h3><p data-so-teste>Escolha o estilo e a voz. A gente escreve o refrão e você pode editar cada verso antes da gravação.</p><p data-so-real>Escolha o estilo e a voz. A gente escreve a letra e você pode editar cada verso antes da gravação.</p></li>
+          <li><span>03</span><h3 data-so-teste>Ouça o refrão</h3><p data-so-teste>São 30 segundos grátis. Você decide se quer manter a prévia ou deixar um pedido de ajuste.</p><h3 data-so-real>Aprove e receba</h3><p data-so-real>Depois do pagamento, você aprova a letra. A música completa chega por e-mail em até 2 dias úteis após a aprovação.</p></li>
         </ol>
-        <a href="#video" data-assistir><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></svg>Assista à história de Café pra Dois</a>
+        <a href="#video" data-assistir><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></svg>Por que dar uma música de presente?</a>
       </div>
     </section>
     <div class="limite informacoes">
       <section class="oferta" id="preco" aria-labelledby="preco-titulo" data-observar-cta>
         <svg aria-hidden="true"><use href="#notas"/></svg>
         <h2 id="preco-titulo">Primeiro, <em>dê o play.</em></h2>
-        <div><span>Prévia de 30 segundos</span><strong>Grátis</strong></div>
+        <div><span><span data-so-teste>Prévia de 30 segundos</span><span data-so-real>Exemplos de cada estilo</span></span><strong>Grátis</strong></div>
         <div><span>Música completa</span><strong data-price></strong></div>
         <button type="button" class="cta" data-abrir><span data-cta-final>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
-        <p>Preço previsto para o lançamento. Por enquanto você pode ouvir os exemplos e simular o pedido.</p>
+        <p><span data-so-teste>Preço previsto para o lançamento. Por enquanto você pode ouvir os exemplos e simular o pedido.</span><span data-so-real>Pagamento único, por Pix ou cartão. Você pode desistir em até 7 dias depois de receber a música e ter o dinheiro de volta.</span></p>
       </section>
       <section class="faq" id="duvidas" aria-labelledby="duvidas-titulo">
         <h2 id="duvidas-titulo">Dúvidas <em>frequentes</em></h2>
-        <details><summary>Preciso pagar pra ouvir?</summary><p>Os quatro exemplos são gratuitos. A gravação personalizada ainda não está disponível.</p></details>
-        <details><summary>O nome da pessoa entra na música?</summary><p>Sim. No formulário você pode indicar um nome ou apelido e escrever como ele se pronuncia. Na versão de demonstração, essas respostas ficam só nesta aba.</p></details>
-        <details><summary>Como vocês criam a música?</summary><p>As amostras têm letras originais e foram gravadas com inteligência artificial. Na criação personalizada, a história vai orientar a letra e as referências musicais vão guiar o arranjo e a interpretação.</p></details>
-        <details><summary>Posso mudar a letra?</summary><p>Quando a criação estiver disponível, você poderá conferir a letra e editar os versos antes da gravação.</p></details>
+        <details><summary>Preciso pagar pra ouvir?</summary><p>Os quatro exemplos são gratuitos. <span data-so-teste>A gravação personalizada ainda não está disponível.</span><span data-so-real>A música personalizada é paga, e a gravação só começa depois que você aprova a letra.</span></p></details>
+        <details><summary>O nome da pessoa entra na música?</summary><p>Sim. No formulário você pode indicar um nome ou apelido e escrever como ele se pronuncia.<span data-so-teste> Na versão de demonstração, essas respostas ficam só nesta aba.</span></p></details>
+        <details><summary>Como vocês criam a música?</summary><p>As amostras têm letras originais e foram gravadas com inteligência artificial. <span data-so-teste>Na criação personalizada, a história vai orientar a letra e as referências musicais vão guiar o arranjo e a interpretação.</span><span data-so-real>Na sua música, a história que você conta vira a letra, e o estilo que você escolhe guia o arranjo e a voz.</span></p></details>
+        <details><summary>Posso mudar a letra?</summary><p><span data-so-teste>Quando a criação estiver disponível, você poderá conferir a letra e editar os versos antes da gravação.</span><span data-so-real>Sim. Depois do pagamento, você lê a letra, muda os versos e pode pedir até duas novas versões. A gravação só começa com a sua aprovação.</span></p></details>
         <details><summary>Quais estilos posso escolher?</summary><p>Sertanejo universitário, MPB acústica, gospel neopentecostal ou pagode romântico. Dá pra ouvir cada estilo antes de escolher.</p></details>
       </section>
     </div>
   </main>
   <footer><div class="limite">
     <a href="./"><span class="marca"><svg aria-hidden="true"><use href="#logo"/></svg><span>Refrão <em>Seu</em></span></span></a>
-    <p>Demonstração · Pedidos em breve</p>
+    <p><span data-so-teste>Demonstração · Pedidos em breve</span><span data-so-real>Músicas criadas com inteligência artificial</span></p>
     <a href="#conteudo">Voltar ao topo ↑</a>
   </div></footer>
   <div class="barra-fixa" data-barra-fixa aria-hidden="true" inert>
@@ -240,31 +245,58 @@
         </section>
 
         <section data-q="revisao" hidden>
-          <p class="passo-rotulo">Sua simulação</p>
+          <p class="passo-rotulo"><span data-so-teste>Sua simulação</span><span data-so-real>Seu pedido</span></p>
           <h2 data-com-nome="A homenagem a {nome}">Confira a sua história</h2>
-          <p class="ajuda">Confira os detalhes. A seguir, veja como uma lembrança virou música. A criação personalizada e as compras ainda estão fechadas.</p>
+          <p class="ajuda">Confira os detalhes. Ao fim do vídeo de 48 segundos, você poderá ouvir um exemplo no estilo escolhido. A criação personalizada e as compras ainda estão fechadas.</p>
           <dl class="resumo" data-revisao></dl>
           <button type="reset" class="editar">Limpar respostas e recomeçar</button>
         </section>
 
+        <section data-q="contato" hidden>
+          <p class="passo-rotulo">A entrega</p>
+          <h2>Onde devemos enviar sua música?</h2>
+          <p class="ajuda" data-contato-ajuda></p>
+          <label class="campo">Seu e-mail<input type="email" name="email" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" aria-describedby="contato-destino"></label>
+          <p class="ajuda" id="contato-destino" aria-live="polite" data-contato-destino hidden>Enviaremos a música para <strong></strong></p>
+          <label class="campo">Seu WhatsApp
+            <span class="campo-telefone"><span aria-hidden="true">+55</span><input type="tel" name="whatsapp" maxlength="24" autocomplete="tel-national" inputmode="tel" placeholder="(00) 00000-0000" aria-describedby="contato-whatsapp"></span>
+          </label>
+          <p class="ajuda" id="contato-whatsapp">A entrega é por e-mail. Ao continuar, salvamos seu pedido e podemos usar esses contatos para lembrar você dele, se ficar pela metade.</p>
+        </section>
+
         <section data-q="filme" class="cinema" hidden>
-          <h2>De uma lembrança <em>ao refrão.</em></h2>
-          <video data-filme controls playsinline preload="none" width="864" height="864" aria-label="Café pra Dois, uma história de mãe e filha" aria-describedby="credito-filme" poster="./img/cafe-pra-dois.webp" src="./video/cafe-pra-dois.mp4"></video>
-          <div class="tempo-filme"><span data-cena>Uma história de mãe e filha</span><span data-relogio></span></div>
-          <progress data-duracao-filme max="46" value="0" aria-label="Tempo de vídeo assistido"></progress>
-          <p class="ajuda" id="credito-filme">História fictícia · Narração e música com IA</p>
+          <h2>Um presente <em data-para>pra sempre</em></h2>
+          <div class="tela-filme">
+            <video data-filme playsinline disablepictureinpicture disableremoteplayback preload="none" width="864" height="864" aria-label="Um presente pra sempre" aria-describedby="credito-filme" poster="./img/um-presente-pra-sempre.webp" src="./video/um-presente-pra-sempre.mp4"></video>
+            <button type="button" data-tocar-filme aria-label="Reproduzir vídeo" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z" fill="currentColor"/></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+            </button>
+            <button type="button" data-som-filme aria-label="Silenciar vídeo" aria-pressed="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path data-com-som d="M16 8q4 4 0 8m3-11q7 7 0 14"/><path data-sem-som d="M16 9l6 6m0-6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="tempo-filme"><span data-cena></span><span data-relogio></span></div>
+          <progress data-duracao-filme max="48" value="0" aria-label="Tempo de vídeo assistido"></progress>
+          <p class="espera-exemplo" data-espera-exemplo hidden><svg aria-hidden="true"><use href="#fone"/></svg><span></span></p>
+          <div data-falha-filme hidden>
+            <p class="erro" role="alert">O vídeo não carregou. Suas respostas continuam aqui.</p>
+            <button type="button" class="editar" data-repetir-filme>Tentar novamente</button>
+          </div>
+          <p class="ajuda" id="credito-filme">Cenas ilustrativas · Narração com IA</p>
           <details class="transcricao">
-            <summary>Ler a história</summary>
-            <p>Dá pra dizer “eu te amo” com uma xícara de café? A Dona Rosa usava duas. Uma pra ela. A outra, pra filha. Até que um dia, já morando longe, a filha se pegou fazendo igual.</p>
-            <p><em>“Mãe, Dona Rosa, olha eu aqui. Passei café pra dois.”</em></p>
-            <p>Pra quem ouve de fora, é só um café. Pra elas, é uma vida inteira na mesma mesa. E na sua história? Qual é o detalhe que só vocês vão reconhecer?</p>
-            <p>Refrão Seu. A história de vocês em uma música.</p>
+            <summary>Ler a transcrição</summary>
+            <p>Sabe aquela música que, em três segundos, faz você voltar dez anos? Agora imagina se essa música fosse um presente seu.</p>
+            <p>Quem você ama aperta o play… e ouve o próprio nome. Aí vem aquele detalhe que só vocês entendem. O café de domingo… e o seu jeitinho de pedir… “Fica só mais um pouquinho?”</p>
+            <p>É nessa hora que a pessoa pensa… “Essa é a nossa história!”</p>
+            <p>No Refrão Seu, a lembrança que você contou vira música. E podem passar dez, vinte anos… aquele “eu te amo” vai estar lá.</p>
+            <p>Você dá o presente uma vez. E a cada vez que a música toca… a pessoa ganha de novo.</p>
+            <p>Agora, ouça um trecho e imagine a reação de quem vai ganhar essa música.</p>
           </details>
-          <p class="erro" data-falha-filme hidden>O vídeo não abriu. Você pode seguir para os exemplos.</p>
         </section>
 
         <section data-q="exemplo" class="cinema" hidden>
-          <p class="passo-rotulo">Exemplo de 30 segundos</p>
+          <p class="passo-rotulo">Ouça o exemplo</p>
           <h2 data-titulo-exemplo>Ouça o estilo que você escolheu</h2>
           <div class="faixa-final">
             <div class="capa" data-capa-exemplo></div>
@@ -281,7 +313,7 @@
           </div>
           <p class="erro" data-falha-exemplo hidden>Não foi possível ouvir o exemplo. Tente novamente.</p>
           <p class="ajuda">Esta faixa faz parte do nosso catálogo. Sua história ficou só nesta aba. Nenhuma música foi gerada.</p>
-          <button type="reset" class="editar">Começar outra simulação</button>
+          <button type="reset" class="editar"><span data-so-teste>Começar outra simulação</span><span data-so-real>Começar outra história</span></button>
         </section>
       </form>
 
@@ -290,6 +322,10 @@
 
     <div class="quiz-acoes" data-acoes>
       <button type="button" data-voltar>Voltar</button>
+      <p class="espera-filme" data-espera-filme hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></svg>
+        <span>Áudio após o vídeo</span>
+      </p>
       <button type="button" class="principal" data-avancar>Continuar <span aria-hidden="true">→</span></button>
     </div>
   </dialog>
