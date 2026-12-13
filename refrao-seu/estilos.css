@@ -127,7 +127,7 @@ h1 em {font-weight:460;letter-spacing:-.052em}
 .album .capa::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,#22080f5e);z-index:-1}
 .album .play {position:absolute;bottom:15px;left:15px;width:43px;height:43px;background:white;color:var(--escuro);transition:background .2s,color .2s,transform .2s}
 .album .play::before {scale:.8}
-.album:hover .play, .album[aria-pressed=true] .play, .genero button[aria-pressed=true] .play {color:white;background:var(--rosa);transform:scale(1.05)}
+.album:hover .play, .album[aria-pressed=true] .play {color:white;background:var(--rosa);transform:scale(1.05)}
 .titulo-faixa, .legenda-faixa {display:block}
 .titulo-faixa {font-size:1.16rem;letter-spacing:-.025em;font-weight:700;margin:14px 0 2px}
 .legenda-faixa {font-size:.92rem;color:var(--secundario);font-weight:450}
@@ -247,7 +247,7 @@ textarea {resize:vertical;line-height:1.6}
 .generos {grid-template-columns:repeat(2,minmax(0,1fr))}
 .genero {position:relative}
 .genero label {height:100%;padding:10px 40px 10px 80px;min-height:72px;line-height:1.25}
-.genero .capa, .icone-estilo {position:absolute;top:50%;left:11px;translate:0 -50%;width:56px;height:56px;border-radius:13px;display:grid;place-items:center}
+.icone-estilo {position:absolute;top:50%;left:11px;translate:0 -50%;width:56px;height:56px;border-radius:13px;display:grid;place-items:center}
 .icone-estilo {background:var(--claro);color:var(--rosa);pointer-events:none}
 .icone-estilo svg {width:27px;height:27px}
 .outro-estilo {border:1px solid #decdc8;border-radius:16px;background:white}
@@ -256,8 +256,6 @@ textarea {resize:vertical;line-height:1.6}
 .outro-estilo summary::after {margin-left:auto;padding-right:8px}
 .outro-estilo[open] {grid-column:1/-1}
 .outro-estilo .chips {padding:2px 12px 14px}
-.genero .play {width:31px;height:31px;background:#fff;color:var(--rosa)}
-.genero .play::before {scale:.7}
 .grupo legend {margin-bottom:10px}
 .producao {padding-inline:17px;border:1px solid var(--linha);border-radius:16px}
 .producao > :not(summary) {margin-bottom:20px}
@@ -355,8 +353,8 @@ html:not([data-cobranca=real]) [data-so-real] {display:none!important}
 @media (prefers-reduced-motion:reduce) {.onda-espera i {animation:none;transform:scaleY(.6)}}
 @media (max-width:640px) {
   .genero label {padding:8px 8px 8px 60px;min-height:62px;font-size:.9rem;hyphens:auto}
-  .genero .capa, .icone-estilo, .outro-estilo summary svg {width:44px;height:44px;border-radius:11px}
-  .genero .capa, .icone-estilo {left:8px}
+  .icone-estilo, .outro-estilo summary svg {width:44px;height:44px;border-radius:11px}
+  .icone-estilo {left:8px}
   .outro-estilo summary {min-height:60px;padding:8px;gap:8px;font-size:.9rem}
   .outro-estilo summary svg {padding:11px}
   .genero .cartao::after {display:none}

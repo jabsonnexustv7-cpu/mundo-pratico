@@ -14,8 +14,8 @@
   <link rel="icon" href="./img/icone.svg">
   <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=3bda17db9c">
-  <script type="module" src="./app.js?v=3bda17db9c"></script>
+  <link rel="stylesheet" href="./estilos.css?v=262ec17dce">
+  <script type="module" src="./app.js?v=262ec17dce"></script>
 </head>
 <body>
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,6 +31,10 @@
     <symbol id="mais" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="fone" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4m-15-3H3v5a3 3 0 0 0 3 3h1v-7a1 1 0 0 0-1-1Zm12 0h3v5a3 3 0 0 1-3 3h-1v-7a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="som-sertanejo" viewBox="0 0 24 24"><path d="M2 14.5c2.5 5 17.5 5 20 0-1.600 1.200-3 1.500-4.500 1.400L16 7.500c-.4-2-2.500-2-4-.8-1.500-1.200-3.600-1.200-4 .8l-1.500 8.400C5 16 3.600 15.700 2 14.500ZM7 13c3 1.300 7 1.300 10 0"/></symbol>
+    <symbol id="som-mpb" viewBox="0 0 24 24"><path d="M20.500 3.500C11 3.500 4.500 7.500 4.500 14c0 3 2 5.500 5.500 5.500 7 0 10.500-7 10.500-16ZM3 21.500C6 16 9.500 12 15 9"/></symbol>
+    <symbol id="som-gospel" viewBox="0 0 24 24"><path d="M10 2.500h4V8h5v4h-5v9.500h-4V12H5V8h5z"/></symbol>
+    <symbol id="som-pagode" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6l1.500 12.500c.3 3.300 10.700 3.300 11 0L19 6M5.600 11c2 2.500 10.800 2.500 12.800 0"/></symbol>
     <symbol id="som-forro" viewBox="0 0 24 24"><path d="M3 6h4v12H3zM17 6h4v12h-4zM7 8l2.5-1.5v11L7 16m2.5-9.5L12 8v8l-2.5 1.5M12 8l2.5-1.5v11L12 16m2.5-9.5L17 8m-2.5 9.5L17 16"/></symbol>
     <symbol id="som-acustico" viewBox="0 0 24 24"><path d="m13.5 10.5 6-6M18 3l3 3M13 9.5c-1.5-1.5-4-1-4.8.7-.4 1-1 1.3-2 1.5-3 .6-4 4.2-1.7 6.8s6.2 1.6 6.8-1.7c.2-1 .5-1.6 1.5-2 1.7-.8 2.2-3.3.7-4.8Z"/><circle cx="9" cy="15" r="1.5"/></symbol>
     <symbol id="som-pop" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3.5 0h7"/></symbol>
@@ -196,12 +200,11 @@
         <section data-q="genero" hidden>
           <p class="passo-rotulo">O som</p>
           <h2 id="q-genero" data-com-nome="Que som combina com {nome}?">Qual é o estilo da música?</h2>
-          <p class="ajuda">Escolha pelo nome. Nos estilos com foto, toque na capa para ouvir um exemplo.</p>
+          <p class="ajuda">Escolha o som que mais combina com a homenagem. Se não achar, toque em Outro.</p>
           <div class="generos" role="radiogroup" aria-labelledby="q-genero">
             <details class="outro-estilo"><summary><svg aria-hidden="true"><use href="#notas"/></svg>Outro</summary><div class="chips"></div></details>
           </div>
           <p class="ajuda" data-som-do-estilo aria-live="polite" hidden></p>
-          <p class="erro" data-falha-quiz role="alert" hidden>Não foi possível tocar essa amostra. Tente de novo.</p>
           <fieldset class="grupo" data-vozes hidden><legend>Quem canta?</legend><div class="chips seletor" data-opcoes="vozes"></div></fieldset>
         </section>
 
@@ -275,7 +278,7 @@
           <label class="campo">Seu WhatsApp
             <span class="campo-telefone"><span aria-hidden="true">+55</span><input type="tel" name="whatsapp" maxlength="24" autocomplete="tel-national" inputmode="tel" placeholder="(00) 00000-0000" aria-describedby="contato-whatsapp"></span>
           </label>
-          <p class="ajuda" id="contato-whatsapp">A entrega é por e-mail. Ao continuar, salvamos seu pedido e podemos usar esses contatos para lembrar você dele, se ficar pela metade.</p>
+          <p class="ajuda" id="contato-whatsapp">A entrega é por e-mail. Ao continuar, salvamos seu pedido e você aceita receber do Refrão Seu mensagens sobre ele por e-mail e WhatsApp, inclusive um lembrete se ficar pela metade. Para parar, responda SAIR.</p>
         </section>
 
         <section data-q="filme" class="cinema" hidden>

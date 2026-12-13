@@ -1,5 +1,5 @@
-import { catalogo, dinamicas, exemploDe, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=3bda17db9c';
-import { medir } from './medicao.js?v=3bda17db9c';
+import { catalogo, dinamicas, exemploDe, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=262ec17dce';
+import { medir } from './medicao.js?v=262ec17dce';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -533,13 +533,7 @@ function montarEstilos() {
     const opcao = document.createElement('div');
     opcao.className = 'genero';
     opcao.append(cartao('genero', genero, perfil.nome));
-    if (perfil.amostra) {
-      const ouvir = botaoDeAudio(genero, 'capa ' + genero);
-      ouvir.innerHTML = '<span class="play"></span>';
-      opcao.append(ouvir);
-    } else {
-      opcao.insertAdjacentHTML('beforeend', `<span class="icone-estilo" aria-hidden="true"><svg><use href="#som-${genero}"/></svg></span>`);
-    }
+    opcao.insertAdjacentHTML('beforeend', `<span class="icone-estilo" aria-hidden="true"><svg><use href="#som-${genero}"/></svg></span>`);
     outro.before(opcao);
   }
 }
@@ -593,11 +587,11 @@ function selecionarFaixa(genero) {
 
 function alternarAmostra(genero) {
   if (dialog.open && atual === indiceDe('filme')) return;
-  $('[data-falha-audio]').hidden = $('[data-falha-quiz]').hidden = $('[data-falha-exemplo]').hidden = true;
+  $('[data-falha-audio]').hidden = $('[data-falha-exemplo]').hidden = true;
   if (selecionada === genero && !amostra.paused) return amostra.pause();
   if (selecionada !== genero || amostra.error) selecionarFaixa(genero);
   amostra.play().catch(error => {
-    if (error.name !== 'AbortError') $(dialog.open ? (atual === indiceDe('exemplo') ? '[data-falha-exemplo]' : '[data-falha-quiz]') : '[data-falha-audio]').hidden = false;
+    if (error.name !== 'AbortError') $(dialog.open ? '[data-falha-exemplo]' : '[data-falha-audio]').hidden = false;
   });
 }
 
