@@ -14,8 +14,8 @@
   <link rel="icon" href="./img/icone.svg">
   <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=a252f2fa5e">
-  <script type="module" src="./app.js?v=a252f2fa5e"></script>
+  <link rel="stylesheet" href="./estilos.css?v=3bda17db9c">
+  <script type="module" src="./app.js?v=3bda17db9c"></script>
 </head>
 <body>
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,6 +31,17 @@
     <symbol id="mais" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
     <symbol id="fone" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4m-15-3H3v5a3 3 0 0 0 3 3h1v-7a1 1 0 0 0-1-1Zm12 0h3v5a3 3 0 0 1-3 3h-1v-7a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="som-forro" viewBox="0 0 24 24"><path d="M3 6h4v12H3zM17 6h4v12h-4zM7 8l2.5-1.5v11L7 16m2.5-9.5L12 8v8l-2.5 1.5M12 8l2.5-1.5v11L12 16m2.5-9.5L17 8m-2.5 9.5L17 16"/></symbol>
+    <symbol id="som-acustico" viewBox="0 0 24 24"><path d="m13.5 10.5 6-6M18 3l3 3M13 9.5c-1.5-1.5-4-1-4.8.7-.4 1-1 1.3-2 1.5-3 .6-4 4.2-1.7 6.8s6.2 1.6 6.8-1.7c.2-1 .5-1.6 1.5-2 1.7-.8 2.2-3.3.7-4.8Z"/><circle cx="9" cy="15" r="1.5"/></symbol>
+    <symbol id="som-pop" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3.5 0h7"/></symbol>
+    <symbol id="som-rock" viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l9-12h-6.5z"/></symbol>
+    <symbol id="som-funk" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><circle cx="12" cy="14.5" r="3.7"/><circle cx="12" cy="6.8" r="1.5"/></symbol>
+    <symbol id="som-samba" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="9.2"/><path d="M12 2.8v3.7m0 11v3.7M2.8 12h3.7m11 0h3.7"/></symbol>
+    <symbol id="som-reggae" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.7m0 13.6v2.7M2.5 12h2.7m13.6 0h2.7M5.3 5.3l1.9 1.9m9.6 9.6 1.9 1.9m0-13.4-1.9 1.9m-9.6 9.6-1.9 1.9"/></symbol>
+    <symbol id="som-bossa" viewBox="0 0 24 24"><path d="M2 9c3.3-3 6.7-3 10 0s6.7 3 10 0M2 15c3.3-3 6.7-3 10 0s6.7 3 10 0"/></symbol>
+    <symbol id="som-arrocha" viewBox="0 0 24 24"><path d="M20.4 5.6a5.6 5.6 0 0 0-8.4.6 5.6 5.6 0 0 0-8.4-.6C1.1 8 1.8 12.2 4 14.3l8 7 8-7c2.2-2.1 2.9-6.3.4-8.7Z"/></symbol>
+    <symbol id="som-jovemguarda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.2"/><path d="M12 12h.01M6.5 12A5.5 5.5 0 0 1 12 6.5"/></symbol>
+    <symbol id="som-natal" viewBox="0 0 24 24"><path d="m12 2.5 5 6.5h-2.5l4 5.5h-3l3.5 4.5H5l3.5-4.5h-3l4-5.5H7zM12 19v3"/></symbol>
     <symbol id="pular" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7z" fill="currentColor"/><path d="M19 5v14" stroke-width="2.5"/></symbol>
     <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   </svg>
@@ -120,7 +131,7 @@
       <section class="oferta" id="preco" aria-labelledby="preco-titulo" data-observar-cta>
         <svg aria-hidden="true"><use href="#notas"/></svg>
         <h2 id="preco-titulo">Primeiro, <em>dê o play.</em></h2>
-        <div><span><span data-so-teste>Prévia de 30 segundos</span><span data-so-real><span data-sem-previa hidden>Exemplos de cada estilo</span><span data-com-previa>Começo da sua música</span></span></span><strong>Grátis</strong></div>
+        <div><span><span data-so-teste>Prévia de 30 segundos</span><span data-so-real><span data-sem-previa hidden>Exemplos de quatro estilos</span><span data-com-previa>Começo da sua música</span></span></span><strong>Grátis</strong></div>
         <div><span>Música completa</span><strong data-price></strong></div>
         <button type="button" class="cta" data-abrir><span data-cta-final>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
         <p><span data-so-teste>Preço previsto para o lançamento. Por enquanto você pode ouvir os exemplos e simular o pedido.</span><span data-so-real>Pagamento único, por Pix ou cartão. Você pode desistir em até 7 dias depois de receber a música e ter o dinheiro de volta.</span></p>
@@ -131,7 +142,7 @@
         <details><summary>O nome da pessoa entra na música?</summary><p>Sim. No formulário você pode indicar um nome ou apelido e escrever como ele se pronuncia.<span data-so-teste> Na versão de demonstração, essas respostas ficam só nesta aba.</span></p></details>
         <details><summary>Como vocês criam a música?</summary><p>As amostras têm letras originais e foram gravadas com inteligência artificial. <span data-so-teste>Na criação personalizada, a história vai orientar a letra e as referências musicais vão guiar o arranjo e a interpretação.</span><span data-so-real>Na sua música, a história que você conta vira a letra, e o estilo que você escolhe guia o arranjo e a voz.</span></p></details>
         <details><summary>Posso mudar a letra?</summary><p><span data-so-teste>Quando a criação estiver disponível, você poderá conferir a letra e editar os versos antes da gravação.</span><span data-so-real><span data-sem-previa hidden>Sim. Depois do pagamento, você lê a letra, muda os versos e pode pedir até duas novas versões. A gravação só começa com a sua aprovação.</span><span data-com-previa>Sim. Depois do pagamento, você recebe a música inteira e pode mudar a letra e gravar de novo uma vez, sem pagar mais.</span></span></p></details>
-        <details><summary>Quais estilos posso escolher?</summary><p>Sertanejo universitário, MPB acústica, gospel neopentecostal ou pagode romântico. Dá pra ouvir cada estilo antes de escolher.</p></details>
+        <details><summary>Quais estilos posso escolher?</summary><p>Sertanejo, gospel, MPB, pagode, forró, acústico, pop, rock, funk, samba, reggae, bossa nova, arrocha, Jovem Guarda e canção de Natal. Em “Outro”, há mais opções, como sertanejo raiz, piseiro, valsa e infantil. Quatro estilos já têm um exemplo para ouvir aqui no site.</p></details>
       </section>
     </div>
   </main>
@@ -144,7 +155,7 @@
     <button type="button" class="cta" data-abrir><span data-cta-barra>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
   </div>
 
-  <dialog class="quiz" data-quiz aria-label="Simular uma música personalizada">
+  <dialog class="quiz" data-quiz data-clarity-mask="true" aria-label="Simular uma música personalizada">
     <div class="quiz-topo">
       <span class="marca"><svg aria-hidden="true"><use href="#logo"/></svg><span>Refrão <em>Seu</em></span></span>
       <div class="progresso">
@@ -185,8 +196,11 @@
         <section data-q="genero" hidden>
           <p class="passo-rotulo">O som</p>
           <h2 id="q-genero" data-com-nome="Que som combina com {nome}?">Qual é o estilo da música?</h2>
-          <p class="ajuda">Toque na capa para ouvir um exemplo. Selecione o estilo pelo nome.</p>
-          <div class="generos" role="radiogroup" aria-labelledby="q-genero"></div>
+          <p class="ajuda">Escolha pelo nome. Nos estilos com foto, toque na capa para ouvir um exemplo.</p>
+          <div class="generos" role="radiogroup" aria-labelledby="q-genero">
+            <details class="outro-estilo"><summary><svg aria-hidden="true"><use href="#notas"/></svg>Outro</summary><div class="chips"></div></details>
+          </div>
+          <p class="ajuda" data-som-do-estilo aria-live="polite" hidden></p>
           <p class="erro" data-falha-quiz role="alert" hidden>Não foi possível tocar essa amostra. Tente de novo.</p>
           <fieldset class="grupo" data-vozes hidden><legend>Quem canta?</legend><div class="chips seletor" data-opcoes="vozes"></div></fieldset>
         </section>
@@ -247,7 +261,7 @@
         <section data-q="revisao" hidden>
           <p class="passo-rotulo"><span data-so-teste>Sua simulação</span><span data-so-real>Seu pedido</span></p>
           <h2 data-com-nome="A homenagem a {nome}">Confira a sua história</h2>
-          <p class="ajuda">Confira os detalhes. Ao fim do vídeo de 48 segundos, você poderá ouvir um exemplo no estilo escolhido. A criação personalizada e as compras ainda estão fechadas.</p>
+          <p class="ajuda">Confira os detalhes. Ao fim do vídeo de 48 segundos, você poderá ouvir um exemplo do catálogo. A criação personalizada e as compras ainda estão fechadas.</p>
           <dl class="resumo" data-revisao></dl>
           <button type="reset" class="editar">Limpar respostas e recomeçar</button>
         </section>

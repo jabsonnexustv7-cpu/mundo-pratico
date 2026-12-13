@@ -1,5 +1,5 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=a252f2fa5e';
-import { medir } from './medicao.js?v=a252f2fa5e';
+import { catalogo, dinamicas, exemploDe, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=3bda17db9c';
+import { medir } from './medicao.js?v=3bda17db9c';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -66,7 +66,10 @@ function preencherChips(form, name, values, porMim = true) {
 function prepararEstilo() {
   const perfil = catalogo[valor('genero')];
   $('[data-vozes]').hidden = !perfil;
+  $('[data-som-do-estilo]').hidden = !perfil;
   if (!perfil) return;
+  $('[data-som-do-estilo]').textContent = `${perfil.nome}: ${perfil.som}`;
+  if (perfil.outro) $('.outro-estilo').open = true;
   const anteriores = { clima: valor('clima'), vozes: valor('vozes'), arranjo: valor('arranjo'), dinamica: valor('dinamica') };
   preencherChips(quiz, 'clima', perfil.climas);
   preencherChips(quiz, 'vozes', perfil.vozes);
@@ -339,9 +342,9 @@ function assistir(avulso) {
   $('[data-espera-exemplo]').hidden = avulso;
   if (!avulso) {
     // Na simulação, prepara a amostra já existente em paralelo, sem gerar nem tocar áudio.
-    $('[data-espera-exemplo] span').textContent = catalogo[valor('genero')].nome + ' · Exemplo';
+    $('[data-espera-exemplo] span').textContent = 'Exemplo · ' + catalogo[exemploDe(valor('genero'))].nome;
     amostra.preload = 'auto';
-    selecionarFaixa(valor('genero'));
+    selecionarFaixa(exemploDe(valor('genero')));
   }
   atualizarFilme();
   if (!avulso) reproduzirFilme();
@@ -413,9 +416,10 @@ $('[data-assistir]').addEventListener('click', event => {
 });
 
 function mostrarExemplo() {
-  const genero = valor('genero');
+  const genero = exemploDe(valor('genero'));
   const escolha = catalogo[genero];
-  $('[data-titulo-exemplo]').textContent = escolha.nome;
+  // Sem gravação no estilo da pessoa, o título diz em que estilo está o exemplo.
+  $('[data-titulo-exemplo]').textContent = genero === valor('genero') ? escolha.nome : 'Exemplo em ' + escolha.nome;
   $('[data-exemplo]').textContent = escolha.faixa;
   $('[data-autor]').textContent = escolha.dedicacao;
   $('[data-capa-exemplo]').className = 'capa ' + genero;
@@ -496,7 +500,7 @@ function inserirGatilho(inicio) {
 
 /* ---------- Amostras e escolha do estilo ---------- */
 
-const generos = Object.keys(catalogo);
+const generos = Object.keys(catalogo).filter(genero => catalogo[genero].amostra);
 const amostra = new Audio();
 amostra.preload = 'none';
 let selecionada = generos[0];
@@ -516,14 +520,27 @@ function montarAlbuns() {
     album.innerHTML = `<span class="capa ${genero}"><span class="play"></span></span>
       <span class="titulo-faixa">${perfil.faixa}</span><span class="legenda-faixa">${perfil.dedicacao} · ${perfil.nome.split(' ')[0]}</span>`;
     $('[data-albuns]').append(album);
+  }
+}
 
+function montarEstilos() {
+  const outro = $('.outro-estilo');
+  for (const [genero, perfil] of Object.entries(catalogo)) {
+    if (perfil.outro) {
+      $('.chips', outro).append(chip('genero', genero, perfil.nome));
+      continue;
+    }
     const opcao = document.createElement('div');
     opcao.className = 'genero';
-    const radio = cartao('genero', genero, perfil.nome, perfil.som);
-    const ouvir = botaoDeAudio(genero, 'capa ' + genero);
-    ouvir.innerHTML = '<span class="play"></span>';
-    opcao.append(radio, ouvir);
-    $('.generos').append(opcao);
+    opcao.append(cartao('genero', genero, perfil.nome));
+    if (perfil.amostra) {
+      const ouvir = botaoDeAudio(genero, 'capa ' + genero);
+      ouvir.innerHTML = '<span class="play"></span>';
+      opcao.append(ouvir);
+    } else {
+      opcao.insertAdjacentHTML('beforeend', `<span class="icone-estilo" aria-hidden="true"><svg><use href="#som-${genero}"/></svg></span>`);
+    }
+    outro.before(opcao);
   }
 }
 
@@ -589,6 +606,7 @@ function pararAmostra() {
 }
 
 montarAlbuns();
+montarEstilos();
 selecionarFaixa(selecionada);
 for (const evento of ['play', 'pause', 'ended']) amostra.addEventListener(evento, atualizarBotoesAmostra);
 amostra.addEventListener('timeupdate', progressoAmostra);
@@ -642,7 +660,8 @@ quiz.addEventListener('reset', () => {
     }
     $('[data-outro-vinculo]').hidden = true;
     $('[data-pronuncia]').open = false;
-    $('[data-vozes]').hidden = true;
+    $('[data-vozes]').hidden = $('[data-som-do-estilo]').hidden = true;
+    $('.outro-estilo').open = false;
     for (const tipo of ['vozes', 'clima', 'arranjo', 'dinamica']) $('[data-opcoes="' + tipo + '"]').replaceChildren();
     $('.extras').open = false;
     atualizarMedidor();
