@@ -1,5 +1,5 @@
-import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=8fda72e37d';
-import { medir } from './medicao.js?v=8fda72e37d';
+import { catalogo, dinamicas, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=a252f2fa5e';
+import { medir } from './medicao.js?v=a252f2fa5e';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -175,7 +175,9 @@ function irPara(indice, focar = true) {
       : 'Como você chama essa pessoa?';
   }
   if (nome === 'contato') {
-    $('[data-contato-ajuda]').textContent = `A música de ${valor('nome')} chega por e-mail, depois da compra e da sua aprovação da letra.`;
+    $('[data-contato-ajuda]').textContent = $('meta[name="previa-musica"]')
+      ? `Começamos a gravar a prévia de ${valor('nome')} agora. Depois da compra, a música inteira chega por e-mail.`
+      : `A música de ${valor('nome')} chega por e-mail, depois da compra e da sua aprovação da letra.`;
     atualizarDestino();
   }
   if (nome === 'exemplo') mostrarExemplo();

@@ -487,3 +487,13 @@ html:not([data-cobranca=real]) [data-so-real] {display:none!important}
   html {scroll-behavior:auto}
   *, *::before, *::after {animation:none!important;transition:none!important}
 }
+
+/* Prévia real */
+[data-com-previa][hidden], [data-sem-previa][hidden], .faixa-final[hidden] {display:none!important}
+.estado-previa {display:grid;justify-items:center;gap:6px}
+.estado-previa[hidden], .estado-previa .onda-espera[hidden] {display:none}
+.estado-previa .onda-espera {height:40px;margin-top:4px}
+.versoes-previa {display:grid;justify-items:center;gap:12px;width:100%}
+.versoes-previa .escolhida {border-color:var(--rosa);box-shadow:0 0 0 1px var(--rosa)}
+.quero-esta {grid-column:1/-1;display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650;font-size:.94rem;cursor:pointer}
+.quero-esta input {width:20px;height:20px;margin:0;accent-color:var(--rosa)}

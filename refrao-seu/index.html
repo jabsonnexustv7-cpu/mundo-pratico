@@ -14,8 +14,8 @@
   <link rel="icon" href="./img/icone.svg">
   <link rel="preload" href="./fontes/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fontes/newsreader-italico.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css?v=8fda72e37d">
-  <script type="module" src="./app.js?v=8fda72e37d"></script>
+  <link rel="stylesheet" href="./estilos.css?v=a252f2fa5e">
+  <script type="module" src="./app.js?v=a252f2fa5e"></script>
 </head>
 <body>
   <svg class="simbolos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -69,7 +69,7 @@
           <div class="iniciar" data-observar-cta>
             <button type="button" class="cta" data-abrir><span data-cta-nome>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
             <p data-so-teste><svg aria-hidden="true"><use href="#check"/></svg> Simulação grátis <svg aria-hidden="true"><use href="#check"/></svg> Gravações em breve</p>
-            <p data-so-real><svg aria-hidden="true"><use href="#check"/></svg> Letra aprovada por você <svg aria-hidden="true"><use href="#check"/></svg> Pix ou cartão</p>
+            <p data-so-real><svg aria-hidden="true"><use href="#check"/></svg> <span data-sem-previa hidden>Letra aprovada por você</span><span data-com-previa>Ouça antes de pagar</span> <svg aria-hidden="true"><use href="#check"/></svg> Pix ou cartão</p>
           </div>
         </div>
         <div class="amostra" role="group" aria-label="Ouça um exemplo">
@@ -110,8 +110,8 @@
         <h2 id="como-titulo">Como <em>vai funcionar?</em></h2>
         <ol>
           <li><span>01</span><h3>Conte uma lembrança</h3><p>Um apelido, uma mania, a primeira viagem. Qual detalhe só vocês dois conhecem?</p></li>
-          <li><span>02</span><h3>Dê o seu tom</h3><p data-so-teste>Escolha o estilo e a voz. A gente escreve o refrão e você pode editar cada verso antes da gravação.</p><p data-so-real>Escolha o estilo e a voz. A gente escreve a letra e você pode editar cada verso antes da gravação.</p></li>
-          <li><span>03</span><h3 data-so-teste>Ouça o refrão</h3><p data-so-teste>São 30 segundos grátis. Você decide se quer manter a prévia ou deixar um pedido de ajuste.</p><h3 data-so-real>Aprove e receba</h3><p data-so-real>Depois do pagamento, você aprova a letra. A música completa chega por e-mail em até 2 dias úteis após a aprovação.</p></li>
+          <li><span>02</span><h3>Dê o seu tom</h3><p data-so-teste>Escolha o estilo e a voz. A gente escreve o refrão e você pode editar cada verso antes da gravação.</p><p data-so-real>Escolha o estilo e a voz. <span data-sem-previa hidden>A gente escreve a letra e você pode editar cada verso antes da gravação.</span><span data-com-previa>A gente escreve a letra com o que você contou e grava o começo para você ouvir.</span></p></li>
+          <li><span>03</span><h3 data-so-teste>Ouça o refrão</h3><p data-so-teste>São 30 segundos grátis. Você decide se quer manter a prévia ou deixar um pedido de ajuste.</p><h3 data-so-real><span data-sem-previa hidden>Aprove e receba</span><span data-com-previa>Ouça e decida</span></h3><p data-so-real><span data-sem-previa hidden>Depois do pagamento, você aprova a letra. A música completa chega por e-mail em até 2 dias úteis após a aprovação.</span><span data-com-previa>Você ouve de graça o começo da sua música. Se gostar, a música inteira é liberada depois do pagamento.</span></p></li>
         </ol>
         <a href="#video" data-assistir><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></svg>Por que dar uma música de presente?</a>
       </div>
@@ -120,17 +120,17 @@
       <section class="oferta" id="preco" aria-labelledby="preco-titulo" data-observar-cta>
         <svg aria-hidden="true"><use href="#notas"/></svg>
         <h2 id="preco-titulo">Primeiro, <em>dê o play.</em></h2>
-        <div><span><span data-so-teste>Prévia de 30 segundos</span><span data-so-real>Exemplos de cada estilo</span></span><strong>Grátis</strong></div>
+        <div><span><span data-so-teste>Prévia de 30 segundos</span><span data-so-real><span data-sem-previa hidden>Exemplos de cada estilo</span><span data-com-previa>Começo da sua música</span></span></span><strong>Grátis</strong></div>
         <div><span>Música completa</span><strong data-price></strong></div>
         <button type="button" class="cta" data-abrir><span data-cta-final>Personalizar minha música</span><svg aria-hidden="true"><use href="#seta"/></svg></button>
         <p><span data-so-teste>Preço previsto para o lançamento. Por enquanto você pode ouvir os exemplos e simular o pedido.</span><span data-so-real>Pagamento único, por Pix ou cartão. Você pode desistir em até 7 dias depois de receber a música e ter o dinheiro de volta.</span></p>
       </section>
       <section class="faq" id="duvidas" aria-labelledby="duvidas-titulo">
         <h2 id="duvidas-titulo">Dúvidas <em>frequentes</em></h2>
-        <details><summary>Preciso pagar pra ouvir?</summary><p>Os quatro exemplos são gratuitos. <span data-so-teste>A gravação personalizada ainda não está disponível.</span><span data-so-real>A música personalizada é paga, e a gravação só começa depois que você aprova a letra.</span></p></details>
+        <details><summary>Preciso pagar pra ouvir?</summary><p>Os quatro exemplos são gratuitos. <span data-so-teste>A gravação personalizada ainda não está disponível.</span><span data-so-real><span data-sem-previa hidden>A música personalizada é paga, e a gravação só começa depois que você aprova a letra.</span><span data-com-previa>Você também ouve de graça o começo da sua música, enquanto houver prévias no dia. A música inteira é paga.</span></span></p></details>
         <details><summary>O nome da pessoa entra na música?</summary><p>Sim. No formulário você pode indicar um nome ou apelido e escrever como ele se pronuncia.<span data-so-teste> Na versão de demonstração, essas respostas ficam só nesta aba.</span></p></details>
         <details><summary>Como vocês criam a música?</summary><p>As amostras têm letras originais e foram gravadas com inteligência artificial. <span data-so-teste>Na criação personalizada, a história vai orientar a letra e as referências musicais vão guiar o arranjo e a interpretação.</span><span data-so-real>Na sua música, a história que você conta vira a letra, e o estilo que você escolhe guia o arranjo e a voz.</span></p></details>
-        <details><summary>Posso mudar a letra?</summary><p><span data-so-teste>Quando a criação estiver disponível, você poderá conferir a letra e editar os versos antes da gravação.</span><span data-so-real>Sim. Depois do pagamento, você lê a letra, muda os versos e pode pedir até duas novas versões. A gravação só começa com a sua aprovação.</span></p></details>
+        <details><summary>Posso mudar a letra?</summary><p><span data-so-teste>Quando a criação estiver disponível, você poderá conferir a letra e editar os versos antes da gravação.</span><span data-so-real><span data-sem-previa hidden>Sim. Depois do pagamento, você lê a letra, muda os versos e pode pedir até duas novas versões. A gravação só começa com a sua aprovação.</span><span data-com-previa>Sim. Depois do pagamento, você recebe a música inteira e pode mudar a letra e gravar de novo uma vez, sem pagar mais.</span></span></p></details>
         <details><summary>Quais estilos posso escolher?</summary><p>Sertanejo universitário, MPB acústica, gospel neopentecostal ou pagode romântico. Dá pra ouvir cada estilo antes de escolher.</p></details>
       </section>
     </div>
