@@ -134,7 +134,7 @@ h1 em {font-weight:460;letter-spacing:-.052em}
 .passos {padding-block:76px 82px;background:#fff1ea;text-align:center}
 .passos ol {display:grid;list-style:none;grid-template-columns:repeat(3,1fr);margin-top:36px;gap:48px}
 .passos li {position:relative}
-.passos li span {display:grid;place-items:center;width:54px;height:54px;margin-inline:auto;border-radius:50%;color:var(--rosa);background:#fffaf5;font:italic 520 1.6rem var(--serifa);padding-top:6px}
+.passos li > span {display:grid;place-items:center;width:54px;height:54px;margin-inline:auto;border-radius:50%;color:var(--rosa);background:#fffaf5;font:italic 520 1.6rem var(--serifa);padding-top:6px}
 .passos li + li::before {content:"";position:absolute;top:27px;right:calc(50% + 50px);width:calc(100% - 52px);border-top:1px dashed #dbafa7}
 h3 {font-size:1.21rem;letter-spacing:-.03em;margin:17px 0 8px}
 .passos li p {max-width:330px;margin:auto;line-height:1.58;color:var(--texto)}
@@ -323,6 +323,7 @@ textarea {resize:vertical;line-height:1.6}
 .centrado {justify-self:center}
 [data-cobranca=real] [data-so-teste] {display:none!important}
 html:not([data-cobranca=real]) [data-so-real] {display:none!important}
+html:not([data-loja]) [data-so-vitrine] {display:none}
 .rodape-legal {display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:10px 20px 34px;font-size:.87rem;color:var(--secundario)}
 .rodape-legal a {padding:8px 0;text-decoration:underline;text-underline-offset:3px}
 .pagina-pagamento .ajuda a {color:#a61235;text-decoration:underline;text-underline-offset:2px}

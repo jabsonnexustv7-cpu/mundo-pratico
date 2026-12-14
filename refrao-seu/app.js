@@ -1,5 +1,5 @@
-import { catalogo, dinamicas, exemploDe, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=262ec17dce';
-import { medir } from './medicao.js?v=262ec17dce';
+import { catalogo, dinamicas, exemploDe, ocasioes, relacoes, descricoes, preco } from './catalogo.js?v=cf0f55651c';
+import { medir } from './medicao.js?v=cf0f55651c';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -34,6 +34,7 @@ let inicioMedido = false;
 const loja = document.documentElement.dataset.loja;
 let antesDeEditar = null;
 let toqueRecente = false;
+let avancouSozinhoEm = -Infinity;
 // Última etapa, depois do exemplo. O servidor com pagamentos troca por "Ir para o pagamento".
 let conclusao = { texto: 'Voltar aos exemplos', acao: irParaExemplos };
 
@@ -638,7 +639,8 @@ dialog.addEventListener('close', () => {
   antesDoFilme = null;
   atualizarCtas();
 });
-botaoAvancar.addEventListener('click', avancar);
+// O toque em Continuar logo após o avanço automático era para o passo anterior. Não valide o seguinte, ainda vazio.
+botaoAvancar.addEventListener('click', () => { if (performance.now() - avancouSozinhoEm > 600) avancar(); });
 botaoVoltar.addEventListener('click', voltar);
 
 // O ensaio fica só na memória da página, sem armazenamento no domínio compartilhado.
@@ -688,7 +690,9 @@ quiz.addEventListener('change', event => {
   const auto = event.target.closest('[data-auto]') && toqueRecente && value !== OUTRA;
   toqueRecente = false;
   if (auto && !antesDeEditar) setTimeout(() => {
-    if (dialog.open && !quiz.hidden && passos[atual].contains(event.target) && event.target.checked) avancar();
+    if (!dialog.open || quiz.hidden || !passos[atual].contains(event.target) || !event.target.checked) return;
+    avancar();
+    avancouSozinhoEm = performance.now();
   }, reduzMovimento ? 0 : 220);
 });
 quiz.addEventListener('input', event => {
